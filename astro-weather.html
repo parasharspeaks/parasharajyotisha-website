@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Daily Astro Weather | Chandra Bala, Tara Bala &amp; Dasha</title>
-<meta name="description" content="See your city's daily Vedic outlook and optional spiritual practice. Add a birth chart to check Chandra Bala, Tara Bala, Dasha and planetary transits.">
+<title>Daily Astro Weather | City outlook and daily practice</title>
+<meta name="description" content="See your city's daily Vedic outlook and optional spiritual practice.">
 <link rel="canonical" href="https://parasharajyotisha.com/astro-weather.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fcf6ea;color:#38251e;font:1rem/1.55 system-ui,sans-serif}
@@ -27,24 +27,17 @@ dd{margin:0;font-weight:650}dt{font-size:.9rem}#practice{border-left:3px solid #
 </style><script defer src="astro-weather.js"></script></head>
 <body><header><a href="/">☀ Parashar Jyotisha</a><a href="panchang.html">Daily Panchang</a></header>
 <main><small>THE DAY AT SUNRISE</small><h1>Daily Astro Weather</h1>
-<p>Choose your city for today’s outlook. Add your birth details for a separate reading based on your natal Moon.</p>
+<p>Choose your city for today’s outlook.</p>
 <form autocomplete="off">
 <div class="row"><label>Current city<select id="city"></select></label><label>Daily guidance<select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select></label></div>
-<details id="birth"><summary>Add my birth chart</summary>
-<fieldset disabled style="margin:0;border:0;padding:0;min-width:0"><div class="row">
-<label>Birth date<input type="date" id="dob" required></label><label>Birth time<input type="time" id="tob" required></label>
-<label>Birth city<input id="place" placeholder="e.g. Jaipur" maxlength="100" required pattern=".*\S.*"></label></div>
-<p>When this section is open, submitting sends these details to the horoscope API in request URLs. Server logs may retain them. This page does not save them. Close the section for city guidance only.</p></fieldset>
-</details>
+
 <div class="row"><button id="submit">See today’s outlook</button><button type="reset" id="clear">Clear</button></div></form>
 <p role="status" id="status"></p>
 <section hidden id="outlook"><small id="location"></small><h2>City outlook</h2>
 <div id="score"></div><p id="summary"></p><dl id="metrics"></dl>
 <h3>Optional daily practice</h3><p id="practice"></p>
 <div class="row"><button id="share">Share city text</button><button id="download">Save city card · PNG</button></div><p id="notice" role="status"></p></section>
-<section hidden id="personal"><small>YOUR BIRTH CHART</small><h2>Personal outlook</h2><p id="natal"></p><dl id="bala"></dl>
-<p id="reading"></p><h3>Vimshottari Dasha</h3><p id="dasha"></p>
-<h3>Gochar at sunrise</h3><p>Signs and houses counted from your birth Moon.</p><dl id="transits"></dl><p id="problem"></p></section>
+
 <h2>How to read your day</h2><p>The city score describes the day for everyone in that location. Chandra Bala counts from your birth Moon sign to the sunrise Moon sign. Tara Bala counts from your birth Nakshatra to the sunrise Nakshatra in a repeating nine-star cycle. Both counts include the starting position.</p>
 <p>These traditional interpretations are for reflection. The Moon can change sign or Nakshatra after sunrise. Check the <a href="panchang.html">full Panchang</a> for transition times.</p>
 <p><a href="free-kundli.html">My Kundli</a> · <a href="planetary-transits.html">Planetary transits</a> · <a href="vimshottari-dasha.html">Dasha guide</a></p></main></body></html>
