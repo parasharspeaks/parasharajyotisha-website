@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Daily Panchang Widget for Temple Websites | Parashar Jyotisha</title>
+<meta name="description" content="Choose a city and copy an embeddable daily Hindu Panchang with Tithi, Nakshatra, sunrise, sunset and Rahu Kaal.">
+<link rel="canonical" href="https://parasharajyotisha.com/panchang-widget.html">
+<link rel="stylesheet" href="school.css"><script defer src="panchang-widget.js"></script></head>
+<body><header><a href="/">☀ Parashar Jyotisha</a><a href="panchang.html">Full Panchang</a></header><main>
+<small>FOR TEMPLES &amp; COMMUNITY WEBSITES</small><h1>Daily Panchang widget</h1>
+<p>Display your city’s sunrise Panchang on your own website. The calendar follows the selected city’s local date.</p>
+<label>Preview city <select id="city"><option>Dehradun</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Varanasi</option><option>London</option><option>Toronto</option><option>New York</option><option>Dubai</option><option>Sydney</option></select></label>
+<pj-daily-panchang style="margin:1rem 0"></pj-daily-panchang>
+<h2>Add it to your website</h2>
+<label for="code">Paste this snippet in a custom HTML block that allows JavaScript. Include the script only once.</label>
+<textarea id="code" readonly rows="5"></textarea><button id="copy">Copy embed code</button> <span role="status" id="message"></span>
+<p>This loads JavaScript from parasharajyotisha.com and requests timings from vedic-panchanga-api.onrender.com. Only city and date are included in the query. The services also receive normal network information such as IP addresses.</p>
+<p id="preview" hidden>Preview only. The embed code will work on other sites after this update is published on parasharajyotisha.com.</p>
+<script>
+const city=document.querySelector('#city'),code=document.querySelector('#code'),message=document.querySelector('#message');
+document.querySelector('#preview').hidden=location.hostname==='parasharajyotisha.com';
+function change(){
+ document.querySelector('pj-daily-panchang').setAttribute('city',city.value);
+ code.value='<pj-daily-panchang city="'+city.value+'"></pj-daily-panchang>\n<script defer src="https://parasharajyotisha.com/panchang-widget.js"><\/script>';
+ message.textContent='';
+}
+city.onchange=change;change();
+document.querySelector('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(code.value);message.textContent='Copied.'}
+ catch{code.select();message.textContent='Selected. Use your device’s Copy command.'}
+};
+</script></main></body></html>
