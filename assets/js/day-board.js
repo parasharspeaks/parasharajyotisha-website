@@ -77,12 +77,12 @@ async function load(){
  }
  document.dispatchEvent(new CustomEvent('pj-day-loading'));
  try{const [a,b]=await Promise.allSettled([fetchDay(date,city,signal),fetchDay(shift(date,1),city,signal)]);if(id!==serial)return;if(a.status!=='fulfilled')throw Error('Unavailable');selected=date;model=create(a.value,b.status==='fulfilled'?b.value:null);render();$('quick-share').disabled=false;$('day-status').textContent=b.status==='fulfilled'?L('Local timings loaded. Select Detailed to see all rows.','स्थानीय समय उपलब्ध है। सभी पंक्तियों के लिए विस्तृत दृश्य चुनें।'):L('Partial data: next sunrise unavailable. Showing known intervals only.','आंशिक जानकारी: अगला सूर्योदय उपलब्ध नहीं। केवल ज्ञात अवधियाँ दिखाई गई हैं।');
- $('day-full').href=(hi?'/hi':'')+'/panchang.html?'+new URLSearchParams({city,date});try{localStorage.setItem('pj-panchang-city',city);}catch(_){}
+ $('day-full').href=(hi?'/hi':'')+'/panchang.html?'+new URLSearchParams({city,date});window.PJLocal?.success(city,zone);
  document.dispatchEvent(new CustomEvent('pj-day-selected',{detail:{city,date,time:a.value.sun_moon.sunrise,zone}}));
- }catch(e){if(id!==serial)return;if($('pj6-live')){$('pj6-place').textContent=L('Unable to load timings · Check city or retry','समय उपलब्ध नहीं · शहर जाँचें या पुनः प्रयास करें');$('pj6-live').querySelectorAll('dd').forEach(v=>v.textContent='—')} $('day-status').textContent=L('Timings could not be loaded. Check the city/date and try again.','समय लोड नहीं हो सका। शहर और तारीख जाँचकर फिर प्रयास करें।');}finally{clearTimeout(timer);if(id===serial)$('day-submit').disabled=false;}
+ }catch(e){if(id!==serial||window.PJLocal?.failure())return;if($('pj6-live')){$('pj6-place').textContent=L('Unable to load timings · Check city or retry','समय उपलब्ध नहीं · शहर जाँचें या पुनः प्रयास करें');$('pj6-live').querySelectorAll('dd').forEach(v=>v.textContent='—')} $('day-status').textContent=L('Timings could not be loaded. Check the city/date and try again.','समय लोड नहीं हो सका। शहर और तारीख जाँचकर फिर प्रयास करें।');}finally{clearTimeout(timer);if(id===serial)$('day-submit').disabled=false;}
 }
-const zones={Dehradun:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Bengaluru:'Asia/Kolkata',Varanasi:'Asia/Kolkata',London:'Europe/London',Toronto:'America/Toronto','New York':'America/New_York',Sydney:'Australia/Sydney',Dubai:'Asia/Dubai'};
-const matchCity=value=>Object.keys(zones).find(key=>key.toLowerCase()===value.split(',')[0].trim().toLowerCase())||'';
+const zones={Haridwar:'Asia/Kolkata',Dehradun:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Bengaluru:'Asia/Kolkata',Varanasi:'Asia/Kolkata',London:'Europe/London',Toronto:'America/Toronto','New York':'America/New_York',Sydney:'Australia/Sydney',Dubai:'Asia/Dubai'};
+const matchCity=value=>window.PJLocal?.calendarCity(value)||'';
 const quick=$('quick-city');
 const calendarLinks=[...document.querySelectorAll('a[href="/calendar-2027/"]:not([data-city-directory])')];
 const weatherLinks=[...document.querySelectorAll('a[href="/astro-weather.html"]')];
@@ -116,11 +116,12 @@ $('quick-share').onclick=async()=>{
  try{await navigator.clipboard.writeText(link);$('quick-note').textContent=L('Day link copied','लिंक कॉपी हो गया');}
  catch{$('quick-note').textContent=link;}
 };
-try{$('day-city').value=localStorage.getItem('pj-panchang-city')||'Dehradun';clock=localStorage.getItem('pj-day-clock')==='24'?'24':'12';}catch(_){}
+try{clock=localStorage.getItem('pj-day-clock')==='24'?'24':'12';}catch(_){}
 zone=zones[matchCity($('day-city').value)]||zone; $('day-date').value=iso(new Date());$('day-clock').value=clock;
 $('day-form').addEventListener('submit',e=>{e.preventDefault();load();});
 for(const [id,n] of [['day-prev',-1],['day-next',1]])$(id).addEventListener('click',()=>{$('day-date').value=shift($('day-date').value||iso(new Date()),n);load();});
 $('day-today').addEventListener('click',()=>{quick.value=matchCity($('day-city').value);jump(0);});
 $('day-clock').addEventListener('change',()=>{clock=$('day-clock').value;try{localStorage.setItem('pj-day-clock',clock);}catch(_){}render();});$('day-view').addEventListener('change',()=>{view=$('day-view').value;render();});
-setInterval(()=>{if(model&&!document.hidden)render();},60000);load();
+setInterval(()=>{if(model&&!document.hidden)render();},60000);
+if(window.PJLocal)PJLocal.start($('day-city'),$('day-date'),z=>{zone=z;load()},document.querySelector('.pj6-location'));else load();
 })();
