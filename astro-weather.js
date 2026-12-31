@@ -7,18 +7,16 @@ const weather='https://vedic-panchanga-api.onrender.com/v1/astro-weather';
 const zones={Dehradun:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Bengaluru:'Asia/Kolkata',Varanasi:'Asia/Kolkata',London:'Europe/London',Toronto:'America/Toronto','New York':'America/New_York',Sydney:'Australia/Sydney',Dubai:'Asia/Dubai'};
 Object.keys(zones).forEach(city=>el('city').add(new Option(city,city)));
 const localDay=city=>new Intl.DateTimeFormat('sv-SE',{timeZone:zones[city]}).format(new Date());
-function sync(){document.querySelector('fieldset').disabled=!el('birth').open;el('dob').max=localDay(el('city').value)}
-el('birth').ontoggle=sync;
-sync();
+
 let run=0,card='';
 function clearResult(){
   run++;card='';
-  el('outlook').hidden=el('personal').hidden=true;
-  for(const id of ['natal','bala','reading','transits','dasha','status','problem','notice'])put(id,'');
+  el('outlook').hidden=true;
+  for(const id of ['status','notice'])put(id,'');
   el('submit').disabled=false;
 }
-form.oninput=()=>{clearResult();sync()};
-form.onreset=()=>{clearResult();el('birth').open=false;setTimeout(sync)};
+form.oninput=clearResult;
+form.onreset=clearResult;
 async function get(path,params){
   const r=await fetch(path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(18000),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
   if(!r.ok)throw Error('Unavailable');
@@ -31,35 +29,6 @@ function field(id,key,value){
     const node=document.createElement(tag);node.textContent=text;group.append(node);
   }
   el(id).append(group);
-}
-const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
-const house=(birth,current)=>(current-birth+12)%12+1;
-function personal(chart,period,day,date){
-  el('personal').hidden=false;
-  const cur=period?.current_dasha;
-  put('dasha',cur?.target_date===date&&cur.mahadasha?.planet?
-    'Mahadasha · '+cur.mahadasha.planet+'  /  Antardasha · '+(cur.antardasha?.planet||'unavailable'):
-    'No verified Dasha for this date. Check the Dasha guide below.');
-  const m=chart?.moon_sign;
-  if(!valid(m?.rashi_number,12)||!valid(m?.nakshatra_number,27)){
-    put('problem','Birth Moon unavailable. Verify your birth city and time, then try again.');return;
-  }
-  put('natal','Birth Moon · '+m.rashi+' · '+m.nakshatra);
-  const planets=day?.planet_positions||[];
-  const moon=planets.find(p=>p.planet==='Moon');
-  for(const p of planets){
-    if(valid(p.rashi_number,12))field('transits',p.planet,p.rashi+' · House '+house(m.rashi_number,p.rashi_number));
-  }
-  if(!valid(moon?.rashi_number,12)||!valid(moon?.nakshatra_number,27)){
-    put('problem','Sunrise Moon unavailable. Personal Bala cannot be calculated.');return;
-  }
-  const h=house(m.rashi_number,moon.rashi_number);
-  const t=(moon.nakshatra_number-m.nakshatra_number+27)%9;
-  const tara=['Janma','Sampat','Vipat','Kshema','Pratyak','Sadhana','Naidhana','Mitra','Parama Mitra'][t];
-  const c=[1,3,6,7,10,11].includes(h),b=[1,3,5,7,8].includes(t);
-  field('bala','Chandra Bala','House '+h+' · '+(c?'Supportive':'Review timing'));
-  field('bala','Tara Bala',tara+' · '+(b?'Supportive':'Reflective'));
-  put('reading',c&&b?'Both counts are traditionally supportive. Choose one task to move forward.':c||b?'The two indicators differ. Allow time to review plans and listen to others.':'A day for reflection in this simplified reading. Take one small step at a time.');
 }
 function cityView(city,date,w,day,lang){
   const ok=Number.isFinite(w?.overall_score)&&w.overall_score>=0&&w.overall_score<=100;
@@ -84,20 +53,15 @@ function cityView(city,date,w,day,lang){
 form.onsubmit=async e=>{
   e.preventDefault();clearResult();
   const id=run,city=el('city').value,date=localDay(city),lang=el('language').value;
-  const birth=el('birth').open;
-  const params={dob:el('dob').value,tob:el('tob').value,city:el('place').value.trim()};
   el('submit').disabled=true;put('status','Calculating for '+city+'…');
   const safe=p=>p.catch(()=>null);
   const daily=safe(get(api+'/panchanga/daily',{date,city})).then(d=>d?.gregorian_date===date&&Array.isArray(d.planet_positions)?d:null);
   const forecast=safe(get(weather,{date:date.split('-').reverse().join('-'),city,lang})).then(w=>w?.date?.slice(0,10)===date?w:null);
-  const charts=birth?Promise.all([safe(get(api+'/kundli/birth-chart',params)),safe(get(api+'/kundli/dasha',{...params,target_date:date}))]):Promise.resolve([]);
   try{
     const day=await daily;
     if(id!==run)return;
     if(day){cityView(city,date,null,day,lang);put('summary','Loading the city outlook…')}
-    const [chart,period]=await charts;
     if(id!==run)return;
-    if(birth)personal(chart,period,day,date);
     const w=await forecast;
     if(id!==run)return;
     cityView(city,date,w,day,lang);
