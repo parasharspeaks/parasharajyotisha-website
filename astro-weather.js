@@ -6,6 +6,14 @@ const api='https://vedic-horoscope-api-production.up.railway.app/api/v1';
 const weather='https://vedic-panchanga-api.onrender.com/v1/astro-weather';
 const zones={Dehradun:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Bengaluru:'Asia/Kolkata',Varanasi:'Asia/Kolkata',London:'Europe/London',Toronto:'America/Toronto','New York':'America/New_York',Sydney:'Australia/Sydney',Dubai:'Asia/Dubai'};
 Object.keys(zones).forEach(city=>el('city').add(new Option(city,city)));
+const incoming=new URLSearchParams(location.search);
+if(Object.hasOwn(zones,incoming.get('city')))el('city').value=incoming.get('city');
+if(incoming.get('city')==='other'){
+  el('city').add(new Option('Choose a supported city',''),0);
+  el('city').value='';
+  el('city').required=true;
+}
+if(incoming.get('lang')==='hi')el('language').value='hi';
 const localDay=city=>new Intl.DateTimeFormat('sv-SE',{timeZone:zones[city]}).format(new Date());
 
 let run=0,card='';
