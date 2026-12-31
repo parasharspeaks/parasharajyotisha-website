@@ -3743,11 +3743,9 @@ async function genTransits(e) {
   ld('transits', true);
   try {
     let data;
-    try { data = await api('/transits/current'); }
-    catch(firstErr) {
-      const city = document.getElementById('t-city')?.value || 'Delhi';
-      data = await api(`/transits/current?city=${encodeURIComponent(city)}`);
-    }
+    const city = document.getElementById('t-city')?.value || 'Delhi';
+    try { data = await api(`/transits/current?city=${encodeURIComponent(city)}`); }
+    catch(firstErr) { data = await api('/transits/current'); }
     renderTransits(data.data || data);
   } catch(err) {
     console.error(err);
@@ -4316,7 +4314,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <link rel="stylesheet" href="/assets/css/mobile-experience.css?v=20261030">
 <script src="/assets/js/mobile-experience.js?v=20261030" defer></script>
-</body>
+<script defer src="/assets/js/local-city.js?v=11"></script></body>
 </html>
 
 
