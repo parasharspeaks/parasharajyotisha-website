@@ -4,11 +4,11 @@ const put=(id,value)=>{el(id).textContent=value};
 const form=document.querySelector('form');
 const api='https://vedic-horoscope-api-production.up.railway.app/api/v1';
 const weather='https://vedic-panchanga-api.onrender.com/v1/astro-weather';
-const zones={Dehradun:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Bengaluru:'Asia/Kolkata',Varanasi:'Asia/Kolkata',London:'Europe/London',Toronto:'America/Toronto','New York':'America/New_York',Sydney:'Australia/Sydney',Dubai:'Asia/Dubai'};
+const zones={Haridwar:'Asia/Kolkata',Dehradun:'Asia/Kolkata',Delhi:'Asia/Kolkata',Mumbai:'Asia/Kolkata',Bengaluru:'Asia/Kolkata',Varanasi:'Asia/Kolkata',London:'Europe/London',Toronto:'America/Toronto','New York':'America/New_York',Sydney:'Australia/Sydney',Dubai:'Asia/Dubai'};
 Object.keys(zones).forEach(city=>el('city').add(new Option(city,city)));
 const incoming=new URLSearchParams(location.search);
 if(Object.hasOwn(zones,incoming.get('city')))el('city').value=incoming.get('city');
-if(incoming.get('city')==='other'){
+{
   el('city').add(new Option('Choose a supported city',''),0);
   el('city').value='';
   el('city').required=true;
@@ -72,7 +72,7 @@ form.onsubmit=async e=>{
     if(id!==run)return;
     const w=await forecast;
     if(id!==run)return;
-    cityView(city,date,w,day,lang);
+    cityView(city,date,w,day,lang);if(day||w)window.PJLocal?.success(city,zones[city]);
     put('status',el('outlook').hidden?'City outlook unavailable. Please try again.':'');
   }catch{if(id===run)put('status','Could not complete this reading. Please try again.')}
   finally{if(id===run)el('submit').disabled=false}
@@ -111,3 +111,5 @@ el('download').onclick=()=>{
   const link=document.createElement('a');
   link.download='Parashar-Astro-Weather.png';link.href=canvas.toDataURL();link.click();
 };
+
+if(window.PJLocal)PJLocal.start(el('city'),null,()=>form.requestSubmit(),null,{select:true});
