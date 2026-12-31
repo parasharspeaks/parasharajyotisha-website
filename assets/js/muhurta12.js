@@ -37,12 +37,44 @@ for(const i of [1,2]){
  stars.forEach((name,n)=>$('star'+i).add(new Option(name,n)));
  for(let j=1;j<=4;j++)$('pad'+i).add(new Option(j,j));
 }
+let period=['day','night'].includes(q.get('period'))?q.get('period'):'all';
+const periodNames={day:L('Day','दिन'),night:L('Night','रात'),all:L('Day + night','दिन और रात')};
+function showPeriod(){
+ for(const b of $('periods').children){
+  b.textContent=periodNames[b.dataset.mode];
+  b.setAttribute('aria-pressed',String(period===b.dataset.mode))
+ }
+}
+showPeriod();
+$('periods').onclick=e=>{
+ if(!e.target.dataset.mode)return;
+ period=e.target.dataset.mode;showPeriod();draw();
+ if(shareUrl){
+  const u=new URL(shareUrl);link(u.searchParams.get('city'),u.searchParams.get('year'),u.searchParams.get('month'))
+ }
+};
+for(const i of [1,2]){
+ $('asc'+i).add(new Option(L('Not supplied','नहीं दिया'),-1));
+ signs.forEach((name,n)=>$('asc'+i).add(new Option(name,n)));
+ if(hi)$('birth'+i).firstElementChild.textContent='जन्म लग्न'
+}
+if(hi){
+ $('strictRow').lastElementChild.textContent='अतिरिक्त विवाह जाँच · चंद्रमा ६, ८ या १२ में, शुक्र या लग्नेश ६ में या मंगल ८ में हो तो समय हटाएँ। दोनों के दिए जन्म लग्न या चंद्र राशि से अष्टम लग्न भी हटाएँ।';
+ $('method').textContent='सूर्योदय पर पंचांग की जाँच के बाद हर पाँच मिनट पर गणना और सीमाओं की एक मिनट तक जाँच होती है। रात पिछले सूर्योदय के दिन में दिखाई जाती है। आधी रात के बाद वास्तविक तारीख देखें। घड़ी बदलने वाली भोर के समय हटाए जाते हैं। राहुकाल और भद्रा वर्जित हैं। विवाह और गृह प्रवेश में गुरु व शुक्र अस्त की जाँच होती है। विवाह में सप्तम राशि में सात मुख्य ग्रहों का अभाव देखा जाता है। यह आंशिक लग्न जाँच है। अतिरिक्त नियम बिना अपवाद लागू होते हैं। पंचक में कुंभ और मीन के चंद्रमा को लिया है। अंतिम मुहूर्त अपने पुरोहित से जाँचें।';
+}
+function localDate(w){return fmt(new Date(w.local_date+'T12:00Z'),{day:'numeric',month:'short',year:'numeric'})}
 function personal(w){
+ if(period!=='all'&&period!==w.period)return false;
+ const strict=event==='marriage'&&$('strict').checked;
+ if(strict&&w.cautions.length)return false;
  if(w.panchak&&$('panchak').checked)return false;
  for(const i of event==='marriage'?[1,2]:[1]){
+  const natal=+$('asc'+i).value;
+  if(strict&&natal>=0&&(w.lagna-natal+12)%12===7)return false;
   const n=+$('star'+i).value;
   if(n<0)continue;
   const sign=Math.floor((n*4+Number($('pad'+i).value)-1)/9);
+  if(strict&&(w.lagna-sign+12)%12===7)return false;
   if(![2,4,6,8,9].includes((w.star-n+27)%9+1)||![1,3,6,7,10,11].includes((w.moon-sign+12)%12+1))return false;
  }
  return true
@@ -55,19 +87,22 @@ function explanation(s){
 }
 let chosen='';
 function draw(){
+ $('filterNote').textContent=periodNames[period]+' · '+L('Night windows are grouped under the preceding sunrise. Check the date on each window.','रात के समय पिछले सूर्योदय के दिन में हैं। हर समय की तारीख देखें।');
  ranked=[];selected=null;$('detail').replaceChildren();$('rank').replaceChildren();
  for(const args of redraw)card(...args);
  ranked.sort((a,b)=>score(b.w)-score(a.w));
  if(ranked.length){
   for(const x of ranked.slice(0,3)){
-   const b=node('button',fmt(new Date(x.day.date+'T12:00Z'),{day:'numeric',month:'short'})+' · '+x.w.start+' – '+x.w.end+' ↘',$('rank'));
+   const b=node('button',localDate(x.w)+' · '+x.w.start+' – '+x.w.end+' ↘',$('rank'));
    b.onclick=()=>x.b.click()
   }
   if(!selected){const x=ranked[0];details(x.day,x.b,x.city,false)}
  }
 }
 $('prefs').onchange=draw;
-function paint(){$('partner').hidden=event!=='marriage';for(const b of $('events').children)b.setAttribute('aria-pressed',String(b.dataset.event===event))}
+function paint(){
+ for(const id of ['partner','birth1','strictRow'])$(id).hidden=event!=='marriage';
+for(const b of $('events').children)b.setAttribute('aria-pressed',String(b.dataset.event===event))}
 paint();
 async function get(path,params,signal){
  const r=await fetch(api+path+'?'+new URLSearchParams(params),{signal});
@@ -80,15 +115,20 @@ function details(day,btn,city,focus){
  node('h2',fmt(d,{dateStyle:'full'})+' · '+types[event],box);
  if(day.unavailable)node('p',L('Sunrise unavailable','सूर्योदय उपलब्ध नहीं'),box);
  else{
- node('strong',day.is_shubh?(day.quality==='excellent'?L('Preferred Tithi','पसंदीदा तिथि'):L('Candidate date','संभावित दिन')):L('Excluded at sunrise','सूर्योदय पर चयनित नहीं'),box);
+ node('strong',day.is_shubh?(day.quality==='excellent'?L('Preferred Tithi','पसंदीदा तिथि'):L('Candidate date','संभावित दिन')):L('No matching window','समय उपलब्ध नहीं'),box);
  node('p',L('Sunrise ','सूर्योदय ')+day.sunrise+' · '+day.paksha+' '+day.tithi+' · '+L('Nakshatra','नक्षत्र')+' '+day.nakshatra+' · '+L('Yoga','योग')+' '+day.yoga+' · '+L('Karana','करण')+' '+day.karana,box);
  if(day.is_shubh){
-  node('h3',L('Local daylight windows · approximate','दिन के संभावित स्थानीय समय'),box);
+  node('h3',L('Local windows · approximate','संभावित स्थानीय समय'),box);
   const slots=node('div','',box);slots.id='slots';
   for(const w of day.windows){
-   const line=node('div','',slots);
+   const line=node('div','',slots,w.period);
+   node('small',periodNames[w.period]+' · '+localDate(w),line);
    node('strong',w.start+' – '+w.end,line);
    node('span',signs[w.lagna]+' Lagna · '+stars[w.star],line);
+   node('span',w.paksha+' '+w.tithi,line);
+   if(w.cautions.length)node('small',L('House cautions · ','भाव जाँच · ')+w.cautions.join(' · '),line,'warn');
+   if(event==='marriage'&&$('strict').checked)node('small',L('✓ Extra checks passed','✓ अतिरिक्त जाँच सफल'),line);
+   if(w.local_date!==day.date)node('a',L('Next date Panchang','अगले दिन का पंचांग'),line).href=(hi?'/hi':'')+'/panchang.html?'+new URLSearchParams({city,date:w.local_date});
    if(w.panchak)node('small',L('Panchak','पंचक'),line);
    if(+$('star1').value>=0||event==='marriage'&&+$('star2').value>=0)node('small','✓ Tara Bala · Chandra Bala',line)
   }
@@ -103,9 +143,10 @@ function card(host,d,city){
  host.replaceChildren();const start=new Date(Date.UTC(d.year,d.month-1,1));
  node('h2',fmt(start,{month:'long',year:'numeric'}),host);
  const days=d.all_days.map(row=>{
-  if(!row.is_shubh)return row;
-  const windows=row.windows.filter(personal).sort((a,b)=>score(b)-score(a));
-  return {...row,windows,is_shubh:!!windows.length,quality:windows[0]?.preferred?'excellent':'good',exclusions:windows.length?[]:[L('No interval passes the selected personal or Panchak filters','चयनित शर्तों के अनुसार समय उपलब्ध नहीं')]}
+  if(!row.is_shubh&&!row.night_windows?.length)return row;
+  const all=[...row.windows.map(w=>({...w,period:'day'})),...row.night_windows.map(w=>({...w,period:'night'}))];
+  const windows=all.filter(personal).sort((a,b)=>score(b)-score(a));
+  return {...row,windows,is_shubh:!!windows.length,quality:windows[0]?.preferred?'excellent':'good',exclusions:windows.length?[]:[L('No interval passes the selected time and personal filters','चयनित शर्तों के अनुसार समय उपलब्ध नहीं')]}
  });
  node('strong',days.filter(r=>r.is_shubh).length+L(' matching dates',' संभावित दिन'),host);
  const grid=node('div','',host,'grid');
@@ -118,7 +159,7 @@ function card(host,d,city){
   if(day.unavailable)b.textContent+=' ?';
   b.onclick=()=>{chosen=day.date;details(day,b,city,true)};if(day.date===chosen)details(day,b,city,false);
   if(day.is_shubh){
-   const a=node('a',(i+1)+' · '+day.nakshatra,list);a.href='#detail';a.onclick=e=>{e.preventDefault();b.click()};
+   const a=node('a',(i+1)+' · '+stars[day.windows[0].star],list);a.href='#detail';a.onclick=e=>{e.preventDefault();b.click()};
    ranked.push({day,b,city,w:day.windows[0]})
   }
  }
@@ -129,13 +170,13 @@ function card(host,d,city){
  if(!days.some(x=>x.is_shubh))node('p',L('Select a date to check its details.','विवरण के लिए तारीख चुनें।'),host)
 }
 function link(city,y,m){
- const u=new URL(location.href);u.search=new URLSearchParams({city,year:y,month:m,event,lang:hi?'hi':'en'});u.hash='';
+ const u=new URL(location.href);u.search=new URLSearchParams({city,year:y,month:m,event,period,lang:hi?'hi':'en'});u.hash='';
  history.replaceState(null,'',u);shareUrl=u.href;u.searchParams.set('lang',hi?'en':'hi');$('language').href=u.href
 }
 async function load(){
  const city=$('city').value.trim(),y=+$('year').value,m=+$('month').value;
  if(!city||!$('search').reportValidity())return;
- const id=++serial;controller?.abort();controller=new AbortController();const {signal}=controller,timer=setTimeout(()=>controller.abort(),35000);
+ const id=++serial;controller?.abort();controller=new AbortController();const {signal}=controller,timer=setTimeout(()=>controller.abort(),60000);
  paint();chosen='';redraw=[];$("rank").replaceChildren();$("share").textContent=L("Copy calendar link","लिंक कॉपी करें");selected=null;$('months').replaceChildren();$('detail').replaceChildren();$('share').disabled=true;
  $('status').textContent=L('Checking city and dates…','शहर और तिथियाँ जाँच रहे हैं…');
  try{
@@ -152,7 +193,7 @@ async function load(){
    try{
     const d=months.get(key)||await get('muhurat/shubh-dates',params,signal);
     if(id!==serial)return;
-    if(d.screen_version!==13||d.event_type!==event||d.month!==month||d.year!==year||d.all_days?.length!==new Date(Date.UTC(year,month,0)).getUTCDate()||d.all_days.some(r=>!r.unavailable&&(!r.sunrise||!Array.isArray(r.exclusions))))throw Error();
+    if(d.interval_version!==14||d.screen_version!==13||d.event_type!==event||d.month!==month||d.year!==year||d.all_days?.length!==new Date(Date.UTC(year,month,0)).getUTCDate()||d.all_days.some(r=>!r.unavailable&&(!r.sunrise||!Array.isArray(r.exclusions))))throw Error();
     months.set(key,d);redraw.push([host,d,city]);draw()
    }catch{
     if(id!==serial)return;
@@ -170,6 +211,21 @@ function step(n){
 }
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('now').onclick=()=>{initial(zone);$('search').requestSubmit()};
 $('share').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl);$('share').textContent=L('Link copied','लिंक कॉपी हुआ')}catch{prompt(L('Copy link','लिंक कॉपी करें'),shareUrl)}};
+const incoming=location.hash.match(/^#chart-([a-f0-9-]{36})$/i);
+if(incoming&&'BroadcastChannel' in window){
+ history.replaceState(null,'',location.pathname+location.search);
+ const channel=new BroadcastChannel('pj14-'+incoming[1]);
+ const pending=setTimeout(()=>{channel.close();$('help').textContent=L('Chart transfer expired. Select your birth details below.','कुंडली नहीं मिली। नीचे स्वयं चुनें।')},15000);
+ $('prefs').open=true;
+ channel.onmessage=({data})=>{
+  if(!data||![data.asc,data.star,data.pada].every(Number.isInteger)||data.asc<0||data.asc>11||data.star<0||data.star>26||data.pada<1||data.pada>4)return;
+  clearTimeout(pending);channel.close();
+  $('star1').value=data.star;$('pad1').value=data.pada;$('asc1').value=data.asc;
+  $('help').textContent=L('Kundli applied. Check the star and Pada below. Birth Lagna is used when extra marriage checks are on. Shared links omit these choices.','कुंडली मिली। नक्षत्र और चरण जाँचें। जन्म लग्न के लिए अतिरिक्त विवाह जाँच चुनें। साझा लिंक में ये जानकारी नहीं जाती।');
+  draw()
+ };
+ channel.postMessage('ready')
+}
 initial();let first=true;
 function begin(z){
  initial(z);
