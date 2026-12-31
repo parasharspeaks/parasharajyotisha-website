@@ -20,6 +20,7 @@
  ['abhijit','Abhijit Muhurta','अभिजीत मुहूर्त (English)','/abhijit-muhurta.html','auspicious शुभ समय'],
  ['brahma','Brahma Muhurta','ब्रह्म मुहूर्त (English)','/brahma-muhurta.html','morning meditation ध्यान सुबह']
  ];
+ catalog.push(...[["weather", "Daily Astro Weather", "दैनिक एस्ट्रो वेदर", "/astro-weather.html", "forecast practice weather"], ["year2027", "Hindu Calendar 2027", "हिन्दू पंचांग 2027", "/calendar-2027/dehradun.html", "calendar २०२७ कैलेंडर"], ["stars27", "27 Nakshatras", "27 नक्षत्र", "/nakshatras-27-guide.html", "pada study नक्षत्र"], ["temple", "Temple widget", "मंदिर विजेट", "/panchang-widget.html", "widget embed"], ["school", "Learn Jyotisha", "ज्योतिष सीखें", "/learn.html", "school videos"]]);
  function get(key,fallback){try{var v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v);}catch(e){return fallback;}}
  function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
  var saved=get('pj-mobile-favourites',[]);
