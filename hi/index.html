@@ -2948,7 +2948,14 @@ html[data-theme="light"] .pj-verify-copy{
 }
 </style>
 <link rel="stylesheet" href="/assets/css/home-six.css?v=6">
-</head>
+<style>
+.pj7{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.87rem;color:var(--home-ink)}
+.pj7 select,.pj7 button{font:inherit;color:inherit;background:var(--home-surface);border:1px solid var(--home-line);border-radius:9px;padding:7px 9px;cursor:pointer;min-height:38px}
+.pj7 button:hover,.pj7 button:focus-visible{border-color:var(--home-accent)}
+.pj7 button:disabled{opacity:.55}
+#quick-note{overflow-wrap:anywhere}
+@media(max-width:600px){.pj7 label{width:100%}.pj7 select{margin-left:.3rem}.pj7 button{flex:auto;min-height:42px}}
+</style></head>
 <body data-home-refresh="true">
 <div class="cosmos-bg"></div>
 <!-- ════════ NAV ════════ -->
@@ -2965,12 +2972,12 @@ html[data-theme="light"] .pj-verify-copy{
 <a href="kundli-matching.html"><span>♡</span><b>मिलान</b></a>
 <a href="../track-consultation.html"><span>✓</span><b>ट्रैक</b></a>
 </li>
-<li><a href="panchang.html">पंचांग</a></li><li class="pj6-wide"><a href="free-kundli.html">कुंडली</a></li><li class="pj6-wide"><a href="kundli-matching.html">मिलान</a></li><li class="pj6-wide"><a href="/astro-weather.html">एस्ट्रो वेदर</a></li><li class="pj6-wide"><a href="/calendar-2027/dehradun.html">पंचांग 2027</a></li>
+<li><a href="panchang.html">पंचांग</a></li><li class="pj6-wide"><a href="free-kundli.html">कुंडली</a></li><li class="pj6-wide"><a href="kundli-matching.html">मिलान</a></li><li class="pj6-wide"><a href="/astro-weather.html">एस्ट्रो वेदर</a></li><li class="pj6-wide"><a href="/calendar-2027/">पंचांग 2027</a></li>
 <li class="pj-nav-menu">
 <button aria-expanded="false" class="pj-nav-menu-btn" type="button">कैलकुलेटर <span aria-hidden="true">⌄</span></button>
 <div class="pj-nav-dropdown pj-nav-dropdown-wide">
 <div class="pj-nav-col">
-<div class="pj-nav-col-title">जन्म एवं जीवन</div><a href="/astro-weather.html"><strong>एस्ट्रो वेदर</strong></a><a href="/calendar-2027/dehradun.html"><strong>पंचांग 2027</strong></a><a href="/nakshatras-27-guide.html"><strong>27 नक्षत्र</strong></a><a href="/panchang-widget.html"><strong>मंदिर विजेट</strong></a>
+<div class="pj-nav-col-title">जन्म एवं जीवन</div><a href="/astro-weather.html"><strong>एस्ट्रो वेदर</strong></a><a href="/calendar-2027/"><strong>पंचांग 2027</strong></a><a href="/nakshatras-27-guide.html"><strong>27 नक्षत्र</strong></a><a href="/panchang-widget.html"><strong>मंदिर विजेट</strong></a>
 <a href="free-kundli.html"><strong>फ्री कुंडली</strong><small>जन्म कुंडली, ग्रह, दशा और योग</small></a>
 <a href="../vimshottari-dasha.html"><strong>विंशोत्तरी दशा</strong><small>दशा काल और क्रम</small></a>
 <a href="sade-sati.html"><strong>साढ़ेसाती</strong><small>शनि गोचर जाँच</small></a>
@@ -3039,7 +3046,7 @@ html[data-theme="light"] .pj-verify-copy{
 <a href="kundli-matching.html"><span>♡</span><strong>मिलान</strong><small>अनुकूलता</small></a>
 <a href="../track-consultation.html"><span>✓</span><strong>ट्रैक</strong><small>परामर्श</small></a>
 </div>
-<nav aria-label="मोबाइल नेविगेशन" class="pjm2-nav"><a class="pjm2-row" href="/astro-weather.html"><span>एस्ट्रो वेदर</span><b>→</b></a><a class="pjm2-row" href="/calendar-2027/dehradun.html"><span>पंचांग 2027</span><b>→</b></a><a class="pjm2-row" href="/nakshatras-27-guide.html"><span>27 नक्षत्र</span><b>→</b></a><a class="pjm2-row" href="/panchang-widget.html"><span>मंदिर विजेट</span><b>→</b></a>
+<nav aria-label="मोबाइल नेविगेशन" class="pjm2-nav"><a class="pjm2-row" href="/astro-weather.html"><span>एस्ट्रो वेदर</span><b>→</b></a><a class="pjm2-row" href="/calendar-2027/"><span>पंचांग 2027</span><b>→</b></a><a class="pjm2-row" href="/nakshatras-27-guide.html"><span>27 नक्षत्र</span><b>→</b></a><a class="pjm2-row" href="/panchang-widget.html"><span>मंदिर विजेट</span><b>→</b></a>
 <a class="pjm2-row pjm2-primary" href="panchang.html"><span>आज का पंचांग</span><b>→</b></a>
 <a class="pjm2-row" href="../learn.html"><span>ज्योतिष सीखें</span><b>→</b></a>
 <a class="pjm2-row" href="../my-kundli.html"><span>&#128100; मेरी कुंडली · साइन इन / खाता बनाएं</span><b>→</b></a>
@@ -3090,10 +3097,13 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="hero-content">
 <h1 class="hero-title">आज का <em>पंचांग</em></h1>
 <div class="pj6-location"><span id="pj6-place">स्थानीय समय लोड हो रहा है…</span> <a href="#panchang">शहर या तारीख बदलें</a></div>
+<div class="pj7"><label>शहर चुनें <select id="quick-city"><option value="">अन्य शहर</option><option>Dehradun</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Varanasi</option><option>London</option><option>Toronto</option><option>New York</option><option>Dubai</option><option>Sydney</option></select></label>
+<button type="button" id="quick-today">आज</button><button type="button" id="quick-next">कल</button>
+<button type="button" id="quick-share" disabled>लिंक कॉपी करें</button><span role="status" id="quick-note"></span></div>
 <dl id="pj6-live"><div><dt>सूर्योदय</dt><dd>…</dd></div><div><dt>सूर्योदय की तिथि</dt><dd>…</dd></div><div><dt>सूर्योदय का नक्षत्र</dt><dd>…</dd></div><div><dt>राहु काल</dt><dd>…</dd></div><div><dt>अभिजीत मुहूर्त</dt><dd>…</dd></div><div><dt>तिथि समाप्ति</dt><dd>…</dd></div></dl>
-<nav class="pj6-actions" aria-label="दैनिक टूल"><a href="/hi/panchang.html">पूरा पंचांग</a><a href="/astro-weather.html">एस्ट्रो वेदर</a><a href="/calendar-2027/dehradun.html">पंचांग 2027</a><a href="/nakshatras-27-guide.html">27 नक्षत्र</a></nav>
+<nav class="pj6-actions" aria-label="दैनिक टूल"><a href="/hi/panchang.html">पूरा पंचांग</a><a href="/astro-weather.html">एस्ट्रो वेदर</a><a href="/calendar-2027/">पंचांग 2027</a><a href="/nakshatras-27-guide.html">27 नक्षत्र</a></nav>
 </div></section>
-<section class="section start-here-section" id="start-here"><div class="container"><h2 class="home-heading">आपके दैनिक ज्योतिष टूल</h2><div class="pj6-cards"><a class="home-shortcut" href="/hi/free-kundli.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3z M3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z"/></svg><span><strong>मुफ़्त कुंडली</strong><small>जन्मपत्री बनाएँ</small></span></a><a class="home-shortcut" href="/hi/kundli-matching.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg><span><strong>कुंडली मिलान</strong><small>36 गुण देखें</small></span></a><a class="home-shortcut" href="/astro-weather.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><span><strong>एस्ट्रो वेदर</strong><small>दैनिक संकेत और अभ्यास</small></span></a><a class="home-shortcut" href="/calendar-2027/dehradun.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M7 3v4m10-4v4M8 14h2m4 0h2m-8 3h2"/></svg><span><strong>पंचांग 2027</strong><small>10 शहरों की तिथियाँ</small></span></a><a class="home-shortcut" href="/planetary-transits.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 8C-8 9 9 20 20 17Q26 15 19 12"/></svg><span><strong>ग्रह गोचर</strong><small>नवग्रहों की स्थिति</small></span></a><a class="home-shortcut" href="/hi/sade-sati.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M1 18 23 6"/></svg><span><strong>साढ़ेसाती</strong><small>शनि का चरण देखें</small></span></a><a class="home-shortcut" href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19Q3 13 12 3Q21 13 12 19ZM12 19Q1 20 2 10L7 12M12 19Q23 20 22 10L17 12"/></svg><span><strong>मुफ़्त मार्गदर्शन</strong><small>अपना प्रश्न पूछें</small></span></a><a class="home-shortcut" href="/nakshatras-27-guide.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg><span><strong>27 नक्षत्र</strong><small>108 चरण समझें</small></span></a><a class="home-shortcut" href="/learn.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></svg><span><strong>ज्योतिष सीखें</strong><small>वीडियो पाठ देखें</small></span></a></div><div class="pj-site-finder reveal" id="site-finder">
+<section class="section start-here-section" id="start-here"><div class="container"><h2 class="home-heading">आपके दैनिक ज्योतिष टूल</h2><div class="pj6-cards"><a class="home-shortcut" href="/hi/free-kundli.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3z M3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z"/></svg><span><strong>मुफ़्त कुंडली</strong><small>जन्मपत्री बनाएँ</small></span></a><a class="home-shortcut" href="/hi/kundli-matching.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg><span><strong>कुंडली मिलान</strong><small>36 गुण देखें</small></span></a><a class="home-shortcut" href="/astro-weather.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><span><strong>एस्ट्रो वेदर</strong><small>दैनिक संकेत और अभ्यास</small></span></a><a class="home-shortcut" href="/calendar-2027/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M7 3v4m10-4v4M8 14h2m4 0h2m-8 3h2"/></svg><span><strong>पंचांग 2027</strong><small>10 शहरों की तिथियाँ</small></span></a><a class="home-shortcut" href="/planetary-transits.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 8C-8 9 9 20 20 17Q26 15 19 12"/></svg><span><strong>ग्रह गोचर</strong><small>नवग्रहों की स्थिति</small></span></a><a class="home-shortcut" href="/hi/sade-sati.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M1 18 23 6"/></svg><span><strong>साढ़ेसाती</strong><small>शनि का चरण देखें</small></span></a><a class="home-shortcut" href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19Q3 13 12 3Q21 13 12 19ZM12 19Q1 20 2 10L7 12M12 19Q23 20 22 10L17 12"/></svg><span><strong>मुफ़्त मार्गदर्शन</strong><small>अपना प्रश्न पूछें</small></span></a><a class="home-shortcut" href="/nakshatras-27-guide.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg><span><strong>27 नक्षत्र</strong><small>108 चरण समझें</small></span></a><a class="home-shortcut" href="/learn.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></svg><span><strong>ज्योतिष सीखें</strong><small>वीडियो पाठ देखें</small></span></a></div><div class="pj-site-finder reveal" id="site-finder">
 <div class="pj-finder-input-wrap">
 <span aria-hidden="true" class="pj-finder-icon">⌕</span>
 <input aria-controls="siteFinderResults" aria-label="Parashar Jyotisha का टूल या पेज खोजें" autocomplete="off" id="siteFinderInput" placeholder="टूल या पेज खोजें… जैसे कुंडली, राहु काल, परामर्श" type="search"/>
@@ -3122,7 +3132,7 @@ html[data-theme="light"] .pj-verify-copy{
 </div>
 <!-- ════════ FREE TOOLS ════════ -->
 <section class="container" id="upcoming-events" aria-labelledby="upcoming-heading">
-<div class="upcoming-head"><span class="label">आगे की तैयारी</span><h2 id="upcoming-heading">आने वाले 30 दिन</h2><p><a href="/calendar-2027/dehradun.html">2027 का पंचांग और चंद्र तिथियाँ · शहर चुनें →</a></p><p>चयनित दिन से चंद्र तिथियाँ और ग्रह राशि परिवर्तन देखें। तारीख सहेजें और उसका पंचांग जानें।</p></div>
+<div class="upcoming-head"><span class="label">आगे की तैयारी</span><h2 id="upcoming-heading">आने वाले 30 दिन</h2><p><a data-city-directory href="/calendar-2027/">2027 का पंचांग और चंद्र तिथियाँ · शहर चुनें →</a></p><p>चयनित दिन से चंद्र तिथियाँ और ग्रह राशि परिवर्तन देखें। तारीख सहेजें और उसका पंचांग जानें।</p></div>
 <p class="upcoming-coverage">चंद्र तिथियों में पंचांग सेवा से मिली अवधियाँ हैं। दैनिक गणना के बीच की छोटी तिथि छूट सकती है; यह पूर्ण त्योहार कैलेंडर नहीं है।</p>
 <p class="upcoming-context" id="upcoming-context">ऊपर चुने गए शहर और तारीख के अनुसार।</p>
 <div class="upcoming-toolbar"><div class="upcoming-filters" role="group" aria-label="घटना की श्रेणी">
@@ -4137,7 +4147,7 @@ html[data-theme="light"] .pj-quick-find{background:rgba(255,249,239,.96);color:#
 </script>
 <script id="pj-navigation-v4-runtime">
 (function(){
-  const pages=[{"t": "दैनिक एस्ट्रो वेदर", "g": "Jyotisha", "k": "Daily Astro Weather दैनिक एस्ट्रो वेदर forecast practice weather", "u": "/astro-weather.html"}, {"t": "हिन्दू पंचांग 2027", "g": "Jyotisha", "k": "Hindu Calendar 2027 हिन्दू पंचांग 2027 calendar २०२७ कैलेंडर", "u": "/calendar-2027/dehradun.html"}, {"t": "27 नक्षत्र", "g": "Jyotisha", "k": "27 Nakshatras 27 नक्षत्र pada study नक्षत्र", "u": "/nakshatras-27-guide.html"}, {"t": "मंदिर विजेट", "g": "Jyotisha", "k": "Temple widget मंदिर विजेट widget embed", "u": "/panchang-widget.html"}, {"t": "ज्योतिष सीखें", "g": "Jyotisha", "k": "Learn Jyotisha ज्योतिष सीखें school videos", "u": "/learn.html"},
+  const pages=[{"t": "दैनिक एस्ट्रो वेदर", "g": "Jyotisha", "k": "Daily Astro Weather दैनिक एस्ट्रो वेदर forecast practice weather", "u": "/astro-weather.html"}, {"t": "हिन्दू पंचांग 2027", "g": "Jyotisha", "k": "Hindu Calendar 2027 हिन्दू पंचांग 2027 calendar २०२७ कैलेंडर", "u": "/calendar-2027/"}, {"t": "27 नक्षत्र", "g": "Jyotisha", "k": "27 Nakshatras 27 नक्षत्र pada study नक्षत्र", "u": "/nakshatras-27-guide.html"}, {"t": "मंदिर विजेट", "g": "Jyotisha", "k": "Temple widget मंदिर विजेट widget embed", "u": "/panchang-widget.html"}, {"t": "ज्योतिष सीखें", "g": "Jyotisha", "k": "Learn Jyotisha ज्योतिष सीखें school videos", "u": "/learn.html"},
     {t:"आज का पंचांग",g:"दैनिक समय",u:"panchang.html",k:"पंचांग panchang तिथि tithi नक्षत्र nakshatra योग karana वार राहु काल sunrise city today"},
     {t:"आज की तिथि",g:"दैनिक समय",u:"../today-tithi.html",k:"तिथि tithi lunar day पक्ष paksha transition"},
     {t:"आज का नक्षत्र",g:"दैनिक समय",u:"../nakshatra-today.html",k:"नक्षत्र nakshatra moon star pada today"},
@@ -4430,6 +4440,6 @@ html[data-theme="light"] .pj-quick-find{background:rgba(255,249,239,.96);color:#
 <script src="/assets/js/mobile-experience.js?v=6" defer></script>
 <script src="/assets/js/home-refresh.js?v=20261126" defer></script>
 <script src="/assets/js/upcoming-events.js?v=20261126-2" defer></script>
-<script src="/assets/js/day-board.js?v=6" defer></script>
+<script src="/assets/js/day-board.js?v=7" defer></script>
 </body>
 </html>
