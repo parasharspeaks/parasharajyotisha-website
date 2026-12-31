@@ -2938,6 +2938,15 @@ html[data-theme="light"] .pj-verify-copy{
 }
 </style>
 <!-- PJ_ACCOUNT_VERIFICATION_UX_V1_STYLES_END -->
+<link rel="stylesheet" href="/assets/css/mobile-experience.css?v=20261030">
+<link rel="stylesheet" href="/assets/css/home-refresh.css?v=20261124"/>
+<link rel="stylesheet" href="/assets/css/day-board.css?v=20261126">
+<link rel="stylesheet" href="/assets/css/upcoming-events.css?v=20261126-2">
+<style>
+@media (prefers-reduced-motion: reduce), (max-width:768px) {
+  .hero-stars span { animation:none!important; opacity:.35 }
+}
+</style>
 </head>
 <body data-home-refresh="true">
 <div class="cosmos-bg"></div>
@@ -3072,10 +3081,11 @@ html[data-theme="light"] .pj-verify-copy{
 </div>
 </div>
 <!-- ════════ HERO ════════ -->
+<main>
 <section class="hero" id="home">
 <div class="hero-stars" id="stars"></div>
 <div class="hero-glow"></div>
-<div class="hero-art"><img alt="Lord Ganesha - auspicious beginning" decoding="async" fetchpriority="high" loading="eager" src="../assets/images/ganesha-dark.jpg"/></div>
+<div class="hero-art"><picture><source media="(max-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="/><img alt="Lord Ganesha - auspicious beginning" decoding="async" fetchpriority="high" loading="eager" src="../assets/images/ganesha-dark.jpg"/></picture></div>
 <div class="hero-content">
 <div class="hero-overline">फ्री वैदिक ज्योतिष टूल · दैनिक पंचांग</div>
 <h1 class="hero-title">अपनी कुंडली समझें। <br/><em>सही समय चुनें।</em></h1>
@@ -3384,21 +3394,21 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="consultation-section-title"><span class="n">01</span><span>संपर्क विवरण</span></div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">पूरा नाम</label>
+<label class="f-label" for="cf-name">पूरा नाम</label>
 <input autocomplete="name" class="f-input" id="cf-name" maxlength="80" name="name" placeholder="Your name" required="" type="text"/>
 </div>
 <div class="f-group">
-<label class="f-label">फोन / WhatsApp</label>
+<label class="f-label" for="cf-phone">फोन / WhatsApp</label>
 <input autocomplete="tel" class="f-input" id="cf-phone" inputmode="tel" maxlength="20" name="phone" placeholder="Enter phone / WhatsApp number" required="" type="tel"/>
 </div>
 </div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">ईमेल</label>
+<label class="f-label" for="cf-email">ईमेल</label>
 <input autocomplete="email" class="f-input" id="cf-email" maxlength="120" name="email" placeholder="Enter your email" required="" type="email"/>
 </div>
 <div class="f-group">
-<label class="f-label">सेवा</label>
+<label class="f-label" for="cf-service">सेवा</label>
 <select class="f-select" id="cf-service" name="service" required="">
 <option value="">सेवा चुनें...</option>
 <option>मूल परामर्श</option>
@@ -3416,37 +3426,37 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="consultation-section-title"><span class="n">02</span><span>जन्म विवरण</span></div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">जन्म तिथि</label>
+<label class="f-label" for="cf-dob">जन्म तिथि</label>
 <input class="f-input" id="cf-dob" name="dateOfBirth" required="" type="date"/>
 </div>
 <div class="f-group">
-<label class="f-label">जन्म समय</label>
+<label class="f-label" for="cf-birth-time">जन्म समय</label>
 <input class="f-input" id="cf-birth-time" name="birthTime" type="time"/>
 </div>
 </div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">जन्म स्थान / शहर</label>
+<label class="f-label" for="cf-place">जन्म स्थान / शहर</label>
 <input autocomplete="address-level2" class="f-input" id="cf-place" maxlength="80" name="place" placeholder="e.g. Bareilly" required="" type="text"/>
 </div>
 <div class="f-group">
-<label class="f-label">ज़िला</label>
+<label class="f-label" for="cf-district">ज़िला</label>
 <input class="f-input" id="cf-district" maxlength="80" name="district" placeholder="e.g. Bareilly" required="" type="text"/>
 </div>
 </div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">राज्य</label>
+<label class="f-label" for="cf-state">राज्य</label>
 <input autocomplete="address-level1" class="f-input" id="cf-state" maxlength="80" name="state" placeholder="e.g. Uttar Pradesh" required="" type="text"/>
 </div>
 <div class="f-group">
-<label class="f-label">देश</label>
+<label class="f-label" for="cf-country">देश</label>
 <input autocomplete="country-name" class="f-input" id="cf-country" maxlength="80" name="country" required="" type="text" value="India"/>
 </div>
 </div>
 <div class="consultation-section-title"><span class="n">03</span><span>आपका मार्गदर्शन अनुरोध</span></div>
 <div class="f-group">
-<label class="f-label">आपका प्रश्न / संदेश</label>
+<label class="f-label" for="cf-message">आपका प्रश्न / संदेश</label>
 <textarea class="f-textarea" id="cf-message" maxlength="1200" name="message" placeholder="Tell us what guidance you're seeking..." required=""></textarea>
 </div>
 <div class="verification-box">
@@ -3471,6 +3481,7 @@ html[data-theme="light"] .pj-verify-copy{
 </section>
 <button aria-label="टूल या पेज खोजें" class="pj-quick-find" id="pjQuickFind" type="button">⌕ <span>टूल खोजें</span></button>
 <!-- ════════ FOOTER ════════ -->
+</main>
 <footer class="footer">
 <div class="footer-grid">
 <div>
@@ -3533,7 +3544,7 @@ const CONSULTATION_SUBMIT_URL =
 
 // ─── Star field ───
 const starsEl = document.getElementById('stars');
-for (let i = 0; i < 80; i++) {
+for (let i = 0; i < 24; i++) {
   const s = document.createElement('span');
   s.style.cssText = `
     left: ${Math.random()*100}%;
@@ -4418,12 +4429,8 @@ html[data-theme="light"] .pj-quick-find{background:rgba(255,249,239,.96);color:#
 </div>
 <!-- PJ_ACCOUNT_VERIFICATION_UX_V1_MODAL_END -->
 
-<link rel="stylesheet" href="/assets/css/mobile-experience.css?v=20261030">
 <script src="/assets/js/mobile-experience.js?v=20261030" defer></script>
-<link rel="stylesheet" href="/assets/css/home-refresh.css?v=20261124"/>
 <script src="/assets/js/home-refresh.js?v=20261126" defer></script>
-<link rel="stylesheet" href="/assets/css/day-board.css?v=20261126">
-<link rel="stylesheet" href="/assets/css/upcoming-events.css?v=20261126-2">
 <script src="/assets/js/upcoming-events.js?v=20261126-2" defer></script>
 <script src="/assets/js/day-board.js?v=20261126" defer></script>
 </body>
