@@ -35,6 +35,14 @@ function create(data,next){
 function render(){
  if(!model)return;$('day-detail').hidden=true;const m=model,p=m.data.panchanga,validEnd=Number.isFinite(m.end)&&m.end>m.start,now=Date.now(),today=iso(new Date())===selected;
  const dateLabel=new Intl.DateTimeFormat(hi?'hi-IN':'en-IN',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(selected+'T12:00:00Z'));
+ const quick=$('pj6-live');
+ if(quick){
+   const r=m.rows.rahu[0],ab=interval(m.data.auspicious_periods?.abhijit_muhurta,'ab','Abhijit');
+   const range=x=>x?time(x.a)+' – '+time(x.b):'—';
+   const pack=[time(m.start),[name(p.tithi?.paksha),name(p.tithi?.name)].filter(Boolean).join(' '),name(p.nakshatra?.name),range(r),range(ab),time(Date.parse(p.tithi?.end_time))];
+   quick.querySelectorAll('dd').forEach((v,i)=>v.textContent=pack[i]||'—');
+   $('pj6-place').textContent=(m.data.location?.city||$('day-city').value)+' · '+dateLabel;
+ }
  const place=m.data.location?.city||$('day-city').value;
  let html=`<header class="day-summary"><div><strong>${esc(place)}</strong><h3>${esc(dateLabel)}</h3><p>${esc(name(p.tithi?.name||'—'))} · ${esc(name(p.tithi?.paksha||''))} ${L('Paksha','पक्ष')} · ${esc(zone)}</p></div><div><span>${L('Sunrise','सूर्योदय')}</span><strong>${time(m.start)}</strong><span>${L('Sunset','सूर्यास्त')}</span><strong>${time(m.sunset)}</strong></div></header>`;
  // Show only events with actual service-provided transition boundaries.
@@ -63,11 +71,15 @@ async function fetchDay(date,city,signal){const r=await fetch(api+'?'+new URLSea
 async function load(){
  if(!$('day-form').reportValidity())return;const id=++serial;controller?.abort();controller=new AbortController();const currentController=controller,signal=currentController.signal,timer=setTimeout(()=>currentController.abort(),45000);const city=$('day-city').value.trim(),date=$('day-date').value;
  $('day-output').replaceChildren();$('day-detail').hidden=true;$('day-status').textContent=L('Loading local timings…','स्थानीय समय लोड हो रहा है…');$('day-submit').disabled=true;model=null;
+ if($('pj6-live')){
+   $('pj6-place').textContent=city+' · '+date;
+   $('pj6-live').querySelectorAll('dd').forEach(v=>v.textContent='…');
+ }
  document.dispatchEvent(new CustomEvent('pj-day-loading'));
  try{const [a,b]=await Promise.allSettled([fetchDay(date,city,signal),fetchDay(shift(date,1),city,signal)]);if(id!==serial)return;if(a.status!=='fulfilled')throw Error('Unavailable');selected=date;model=create(a.value,b.status==='fulfilled'?b.value:null);render();$('day-status').textContent=b.status==='fulfilled'?L('Local timings loaded. Select Detailed to see all rows.','स्थानीय समय उपलब्ध है। सभी पंक्तियों के लिए विस्तृत दृश्य चुनें।'):L('Partial data: next sunrise unavailable. Showing known intervals only.','आंशिक जानकारी: अगला सूर्योदय उपलब्ध नहीं। केवल ज्ञात अवधियाँ दिखाई गई हैं।');
  $('day-full').href=(hi?'/hi':'')+'/panchang.html?'+new URLSearchParams({city,date});try{localStorage.setItem('pj-panchang-city',city);}catch(_){}
  document.dispatchEvent(new CustomEvent('pj-day-selected',{detail:{city,date,time:a.value.sun_moon.sunrise,zone}}));
- }catch(e){if(id!==serial)return;$('day-status').textContent=L('Timings could not be loaded. Check the city/date and try again.','समय लोड नहीं हो सका। शहर और तारीख जाँचकर फिर प्रयास करें।');}finally{clearTimeout(timer);if(id===serial)$('day-submit').disabled=false;}
+ }catch(e){if(id!==serial)return;if($('pj6-live')){$('pj6-place').textContent=L('Unable to load timings · Check city or retry','समय उपलब्ध नहीं · शहर जाँचें या पुनः प्रयास करें');$('pj6-live').querySelectorAll('dd').forEach(v=>v.textContent='—')} $('day-status').textContent=L('Timings could not be loaded. Check the city/date and try again.','समय लोड नहीं हो सका। शहर और तारीख जाँचकर फिर प्रयास करें।');}finally{clearTimeout(timer);if(id===serial)$('day-submit').disabled=false;}
 }
 try{$('day-city').value=localStorage.getItem('pj-panchang-city')||'Dehradun';clock=localStorage.getItem('pj-day-clock')==='24'?'24':'12';}catch(_){}
 $('day-date').value=iso(new Date());$('day-clock').value=clock;
