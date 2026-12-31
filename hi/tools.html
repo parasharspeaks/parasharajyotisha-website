@@ -2299,7 +2299,7 @@ function renderRemediesDetailed(raw,bc={},ygRaw=null,dsRaw=null,advanced={},prof
     ${renderRemedyCategory('General Lifestyle Remedies','✨','Simple daily conduct often gives better long-term results than complex remedies.',cats.general)}
     <div class="remedy-safe-box"><strong>Recommended routine:</strong> 5–10 minutes mantra in the morning, one weekly daan/seva action, and Panchang-based timing before major decisions. This is safe for most users and keeps the remedy section practical.</div>
     <div class="remedy-gem-caution"><strong>Gemstone caution:</strong> Do not wear Ruby, Blue Sapphire, Diamond, Coral or any strong gemstone only from an automatic result. Confirm Lagna, functional beneficence, Dasha, Shadbala and current Gochar first.</div>
-    <div class="remedy-cta"><div><b>Need exact upaya?</b><span>For gemstone, puja, mantra count and remedial timing, connect this website section to your consultation flow.</span></div><a href="index.html#contact" class="fbtn">Book Remedy Guidance →</a></div>
+    <div class="remedy-cta"><div><b>Need exact upaya?</b><span>Ask a question about traditional practices for your chart.</span></div><a href="/hi/#contact" target="_blank" rel="noopener noreferrer" class="fbtn">निःशुल्क परामर्श लें ↗</a></div>
     <div class="strength-note"><strong>Important:</strong> Remedies are supportive practices, not a replacement for medical, legal, financial or psychological help. Gemstones and major pujas should be recommended only after full chart review.</div>
   </div></div>`;
 }
@@ -2866,7 +2866,7 @@ function renderKundli(name,bcRaw,ygRaw,dsRaw,meta={},skipScroll=false){
   el.innerHTML=`
     ${jumpbar}
     ${birthSummary.replace('<div class="rcard"','<div class="rcard" id="result-summary"')}
-    <div id="pj-kundli-account-card"></div>
+    <aside class="pj10" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:18px 0;padding:16px;background:#fff4df;color:#4c221b;border:1px solid #dfbd88;border-radius:16px"><strong style="color:#4c221b;font:600 16px/1.5 system-ui">अपनी कुंडली के बारे में पूछें</strong><a style="display:inline-block;background:#921f30;color:white!important;font:700 15px/1.5 system-ui;border-radius:28px;padding:12px 18px;text-decoration:none" target="_blank" rel="noopener noreferrer" href="/hi/#contact">निःशुल्क परामर्श लें ↗</a></aside><div id="pj-kundli-account-card"></div>
     ${flags}
     <div class="rcard" id="result-chart"><div class="rcard-header"><div class="rcard-title">${safeName}'s Birth Chart</div><div class="rbadge rb-good">South / North Toggle</div></div><div class="rcard-body">${chartSummary}${ch}${planetWarning}</div></div>
     <div class="rcard" id="result-planets"><div class="rcard-header"><div class="rcard-title">Planetary Positions</div><div class="rbadge rb-good">Lagna: ${escapeHtml(lagDisplay)}</div></div><div class="rcard-body">${tb2}</div></div>
@@ -2875,7 +2875,7 @@ function renderKundli(name,bcRaw,ygRaw,dsRaw,meta={},skipScroll=false){
     ${advancedHtml}
     ${gocharHtml}
     ${remediesHtml}
-    <div class="spirit"><div class="spirit-icon">☉</div><div class="spirit-text">Your birth chart is a sacred map — not of fate, but of potential. Start by reading the highlighted Lagna sign, then see where each planet name is placed. For deeper interpretation including Navamsa, Antardasha, remedies and life predictions — consider a personal reading.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="index.html#contact" class="fbtn">Book Personal Reading →</a></div>`;
+    <div class="spirit"><div class="spirit-icon">☉</div><div class="spirit-text">Your birth chart is a sacred map — not of fate, but of potential. Start by reading the highlighted Lagna sign, then see where each planet name is placed. For deeper interpretation including Navamsa, Antardasha, remedies and life predictions — consider a personal reading.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="/hi/#contact" target="_blank" rel="noopener noreferrer" class="fbtn">निःशुल्क परामर्श लें ↗</a></div>`;
   localizeKundliHindi(el);
   el.classList.add('show');
   if(typeof window.pjRenderKundliAccountCard==='function') window.pjRenderKundliAccountCard();
@@ -3535,7 +3535,7 @@ function renderMatching(raw) {
         <div class="match-score-card"><div class="match-score-circle"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="match-score-fg" cx="60" cy="60" r="52" stroke="${stroke}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/></svg><div class="match-score-num"><div class="match-score-val">${Number(total).toFixed(total%1?1:0)}</div><div class="match-score-of">out of ${maxScore}</div></div></div><span class="match-score-label ${bCls}">${bText}</span><div style="font-size:.75rem;color:var(--text-dim);margin-top:.6rem;">${escapeHtml(sourceText)}</div></div>
         <div class="match-summary-card">${pairHtml}<div class="match-insight-grid"><div class="match-insight"><b>Score reading</b><span>18+ is generally workable; 24+ is stronger. Low Nadi/Bhakoot still needs care.</span></div><div class="match-insight"><b>Quick vs Full</b><span>Same score can happen because both use Moon Rashi and Nakshatra for Ashtakoot.</span></div><div class="match-insight"><b>Final decision</b><span>Full reading should include Mangal, D9, 7th house, Dasha and practical compatibility.</span></div></div></div>
       </div>
-      ${purposeHtml}
+      <aside class="pj10" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:18px 0;padding:16px;background:#fff4df;color:#4c221b;border:1px solid #dfbd88;border-radius:16px"><strong style="color:#4c221b;font:600 16px/1.5 system-ui">गुण मिलान का अर्थ समझें</strong><a style="display:inline-block;background:#921f30;color:white!important;font:700 15px/1.5 system-ui;border-radius:28px;padding:12px 18px;text-decoration:none" target="_blank" rel="noopener noreferrer" href="/hi/#contact">निःशुल्क परामर्श लें ↗</a></aside>${purposeHtml}
       ${fullChecklistHtml}
       ${deepDiveHtml}
       ${detailsNote}
@@ -3545,7 +3545,7 @@ function renderMatching(raw) {
       ${note?`<div class="match-warning"><strong>Source note:</strong> ${escapeHtml(note)}</div>`:''}
       <div class="match-note"><strong>Reading note:</strong> Gun Milan is a useful first filter, not a complete marriage prediction. For a serious proposal, compare Lagna, Moon, Venus, Jupiter, 7th house, Navamsa, Dasha timing, family background and practical understanding.</div>
     </div></div>
-    <div class="spirit"><div class="spirit-icon">💫</div><div class="spirit-text">Compatibility is not only a number; it is the meeting of temperament, karma, timing and conscious effort. Use Quick Match for screening, Full Match for chart-level review, and expert guidance for final decisions.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="index.html#contact" class="fbtn">Get Expert Analysis →</a></div>`;
+    <div class="spirit"><div class="spirit-icon">💫</div><div class="spirit-text">Compatibility is not only a number; it is the meeting of temperament, karma, timing and conscious effort. Use Quick Match for screening, Full Match for chart-level review, and expert guidance for final decisions.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="/hi/#contact" target="_blank" rel="noopener noreferrer" class="fbtn">निःशुल्क परामर्श लें ↗</a></div>`;
   el.classList.add('show');
   el.scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(()=>{const fg=document.getElementById('match-score-fg'); if(fg) fg.style.strokeDashoffset=offset;},100);
@@ -3842,7 +3842,7 @@ function renderTransits(data) {
     <div class="rcard"><div class="rcard-header"><div class="rcard-title">Live Transit Weather</div><div class="rbadge rb-live">Navagraha</div></div><div class="rcard-body">
       <div class="cosmic-hero" style="--hero-symbol:'♄'"><div class="cosmic-hero-inner"><div><div class="cosmic-overline">Current planetary movement</div><div class="cosmic-title">Navagraha in the <em>sky now</em></div><div class="cosmic-sub">${heroLine}</div></div><div class="cosmic-mandala"><span>🪐</span></div></div></div>
       <div class="cosmic-stat-grid">${stats.map(s=>`<div class="cosmic-stat"><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(s.label)}</span><small>${escapeHtml(s.sub)}</small></div>`).join('')}</div>
-      <div class="cosmic-section-title">Planet-wise current positions</div>
+      <aside class="pj10" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:18px 0;padding:16px;background:#fff4df;color:#4c221b;border:1px solid #dfbd88;border-radius:16px"><strong style="color:#4c221b;font:600 16px/1.5 system-ui">अपनी कुंडली पर गोचर का प्रभाव समझें</strong><a style="display:inline-block;background:#921f30;color:white!important;font:700 15px/1.5 system-ui;border-radius:28px;padding:12px 18px;text-decoration:none" target="_blank" rel="noopener noreferrer" href="/hi/#contact">निःशुल्क परामर्श लें ↗</a></aside><div class="cosmic-section-title">Planet-wise current positions</div>
       <div class="transit-grid">${cards}</div>
       ${slowHtml?`<div class="cosmic-section-title">Major slow-moving influences</div><div class="panchang-timeline">${slowHtml}</div>`:''}
       ${retroList.length?`<div class="cosmic-note"><b style="color:var(--lotus-light);">Retrograde focus:</b> ${escapeHtml(retroList.join(', '))}. Retrograde planets often ask for review, patience, correction and inner work instead of hurried action.</div>`:''}
@@ -3885,11 +3885,11 @@ function renderSadeSati(data) {
         <div style="font-family:var(--font-serif);font-size:1.5rem;color:var(--text-bright);font-weight:400;">${active?'Sade Sati is Active':'You are Free from Sade Sati'}</div>
         ${phase?`<div style="font-size:.92rem;color:var(--ember-light);margin-top:.3rem;">Phase: ${phase}</div>`:''}
       </div>
-      ${moonSign?`<div class="info-box"><div class="info-box-title">Your Moon Sign</div><div class="info-box-text">${moonSign}${saturnSign?' · Saturn currently in '+saturnSign:''}</div></div>`:''}
+      <aside class="pj10" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:18px 0;padding:16px;background:#fff4df;color:#4c221b;border:1px solid #dfbd88;border-radius:16px"><strong style="color:#4c221b;font:600 16px/1.5 system-ui">शनि की दशा और गोचर के बारे में पूछें</strong><a style="display:inline-block;background:#921f30;color:white!important;font:700 15px/1.5 system-ui;border-radius:28px;padding:12px 18px;text-decoration:none" target="_blank" rel="noopener noreferrer" href="/hi/#contact">निःशुल्क परामर्श लें ↗</a></aside>${moonSign?`<div class="info-box"><div class="info-box-title">Your Moon Sign</div><div class="info-box-text">${moonSign}${saturnSign?' · Saturn currently in '+saturnSign:''}</div></div>`:''}
       ${start?`<div class="info-box"><div class="info-box-title">Period</div><div class="info-box-text">${start} → ${end}</div></div>`:''}
       ${description?`<div class="info-box"><div class="info-box-title">What This Means</div><div class="info-box-text">${description}</div></div>`:''}
     </div></div>
-    <div class="spirit"><div class="spirit-icon">♄</div><div class="spirit-text">Sade Sati is Saturn's teaching period — not a punishment, but a profound invitation to grow. It strips away what is not authentic, leaving only what is real. Those who embrace its lessons emerge stronger and wiser.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="index.html#contact" class="fbtn">Get Remedies & Guidance →</a></div>`;
+    <div class="spirit"><div class="spirit-icon">♄</div><div class="spirit-text">Sade Sati is Saturn's teaching period — not a punishment, but a profound invitation to grow. It strips away what is not authentic, leaving only what is real. Those who embrace its lessons emerge stronger and wiser.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="/hi/#contact" target="_blank" rel="noopener noreferrer" class="fbtn">निःशुल्क परामर्श लें ↗</a></div>`;
   el.classList.add('show');
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -4020,7 +4020,7 @@ function renderPanchang(data, ctx={}){
     <div class="rcard"><div class="rcard-header"><div class="rcard-title">Daily Panchang — ${escapeHtml(dateStr)}</div><div class="rbadge rb-live">Cosmic Weather</div></div><div class="rcard-body">
       <div class="cosmic-hero" style="--hero-symbol:'ॐ'"><div class="cosmic-hero-inner"><div><div class="cosmic-overline">Five limbs of Vedic time</div><div class="cosmic-title">Today’s <em>Panchang</em> at a glance</div><div class="cosmic-sub">Use this as your daily timing dashboard for ${escapeHtml(location||ctx.city||'your city')}. Check the five limbs first, then note caution windows before starting important work.</div></div><div class="cosmic-mandala"><span>📅</span></div></div></div>
       <div class="cosmic-stat-grid">${statCards.map(s=>`<div class="cosmic-stat"><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(s.label)}</span><small>${escapeHtml(s.sub)}</small></div>`).join('')}</div>
-      <div class="cosmic-section-title">Panchang limbs</div>
+      <aside class="pj10" style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:18px 0;padding:16px;background:#fff4df;color:#4c221b;border:1px solid #dfbd88;border-radius:16px"><strong style="color:#4c221b;font:600 16px/1.5 system-ui">शुभ मुहूर्त के बारे में पूछें</strong><a style="display:inline-block;background:#921f30;color:white!important;font:700 15px/1.5 system-ui;border-radius:28px;padding:12px 18px;text-decoration:none" target="_blank" rel="noopener noreferrer" href="/hi/#contact">निःशुल्क परामर्श लें ↗</a></aside><div class="cosmic-section-title">Panchang limbs</div>
       <div class="panchang-limb-grid">${limbs.map(i=>`<div class="panchang-limb"><div class="limb-icon">${i.icon}</div><div class="limb-label">${escapeHtml(i.label)}</div><div class="limb-value">${escapeHtml(i.value)}</div>${i.sub?`<div class="limb-sub">Ends / note: ${escapeHtml(i.sub)}</div>`:''}</div>`).join('')}</div>
       ${timeItems.length?`<div class="cosmic-section-title">Sun, Moon & auspicious windows</div><div class="panchang-timeline">${timeItems.map(i=>`<div class="panchang-time"><b>${i.icon} ${escapeHtml(i.label)}</b><span>${escapeHtml(i.value)}</span><small>${escapeHtml(i.note)}</small></div>`).join('')}</div>`:''}
       ${cautionItems.length?`<div class="cosmic-section-title">Caution windows</div><div class="panchang-timeline">${cautionItems.map(i=>`<div class="panchang-time" style="border-color:rgba(199,96,123,.18);background:rgba(199,96,123,.035)"><b>${i.icon} ${escapeHtml(i.label)}</b><span>${escapeHtml(i.value)}</span><small>${escapeHtml(i.note)}</small></div>`).join('')}</div>`:''}
@@ -4083,7 +4083,7 @@ function renderMuhurat(data){
     <div class="rcard"><div class="rcard-header"><div class="rcard-title">Muhurat</div><div class="rbadge rb-good">Free</div></div><div class="rcard-body">
       <div style="display:grid;grid-template-columns:1fr;gap:.5rem;">${items||'<div class="info-box" style="margin:0;"><div class="info-box-text">No muhurat data available for this date.</div></div>'}</div>
     </div></div>
-    <div class="spirit"><div class="spirit-icon">🕐</div><div class="spirit-text">Muhurat is the art of choosing the right moment. In Vedic tradition, the quality of the time you begin something shapes its entire journey. For important life events, always consult an experienced astrologer.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="index.html#contact" class="fbtn">Book Muhurat Consultation →</a></div>`;
+    <div class="spirit"><div class="spirit-icon">🕐</div><div class="spirit-text">Muhurat is the art of choosing the right moment. In Vedic tradition, the quality of the time you begin something shapes its entire journey. For important life events, always consult an experienced astrologer.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="/hi/#contact" target="_blank" rel="noopener noreferrer" class="fbtn">निःशुल्क परामर्श लें ↗</a></div>`;
   el.classList.add('show');
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -4153,7 +4153,7 @@ try {
       <button class="pj-engage-card pj-bookmark-btn" type="button">
         <div class="pj-engage-icon">⭐</div><strong>Bookmark</strong><span>Save this tools page</span>
       </button>
-      <a class="pj-engage-card" href="index.html#contact">
+      <a class="pj-engage-card" href="/hi/#contact" target="_blank" rel="noopener noreferrer">
         <div class="pj-engage-icon">📩</div><strong>Consultation</strong><span>Connect for personal guidance</span>
       </a>
       <a class="pj-engage-card" href="../vedic-panchanga.html">
