@@ -50,35 +50,23 @@ def page(city,lat,lon,zone='Asia/Kolkata'):
   kind={11:0,26:0,13:1,28:1,15:2,30:3}[j];counts[kind]+=1
   title=['Ekadashi','Trayodashi','Purnima','Amavasya'][kind]
   if kind<2:title=('Shukla ' if j<15 else 'Krishna ')+title
-  extra=''
-  if kind<2:
-   hits=[d for d,pair in sun.items() if start<=pair[kind]<end]
-   extra='Check local tradition'
-   if len(hits)==1:
-    day=hits[0]
-    if kind==1:extra=f'Pradosh at sunset · {day:%d %b}'
-    else:
-     r,s=sun[day+td(days=1)]
-     dw=edges[i+2];lo=max(r,end+(dw-end)/4);hi=min(dw,r+(s-r)/5)
-     extra=f'Sunrise fast candidate · {day:%d %b}. '
-     extra+=f'Parana · {stamp(lo)}–{clock(hi)}' if end<=r<dw and hi-lo>td(minutes=2) else 'Check Parana locally'
-  events+=f'<tr data-kind="{kind}"><th>{title}<td>{stamp(start)}<td>{stamp(end)}<td>{extra}\n'
+  events+=f'<tr data-kind="{kind}"><th>{title}<td>{stamp(start)}<td>{stamp(end)}\n'
  assert min(counts)>=12 and rows.count('<tr id=')==365
  nav=' '.join(f'<a href="{slug(c)}.html">{c}</a>' if c!=city else f'<strong>{city}</strong>' for c in cities)
- title=f'{city} Panchang 2027 | Rahu Kaal, Ekadashi &amp; Pradosh'
+ title=f'{city} Panchang 2027 | Rahu Kaal, Ekadashi &amp; Trayodashi'
  body=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="Browse the 2027 Hindu calendar for {city} by date. Local sunrise, Tithi, Rahu Kaal, Abhijit, Ekadashi, Pradosh, Purnima and Amavasya timings.">
+<title>{title}</title><meta name="description" content="Browse the 2027 Hindu calendar for {city} by date. Local sunrise, Tithi, Rahu Kaal, Abhijit, Ekadashi, Trayodashi, Purnima and Amavasya timings.">
 <link rel="canonical" href="https://parasharajyotisha.com/calendar-2027/{slug(city)}.html"><link rel="stylesheet" href="calendar.css"><script defer src="calendar.js"></script></head>
 <body data-zone="{zone}"><header><a href="../">☀ Parashar Jyotisha</a><a href="../panchang.html">Full daily Panchang →</a></header>
 <main><small>HINDU CALENDAR · 2027</small><h1>{city} Panchang</h1><p>Local time · {zone} · 24-hour clock</p><nav aria-label="Change city">{nav}</nav>
-<p><a href="#vrat">Vrat &amp; lunar dates ↓</a> · <a href="#method">Calculation notes ↓</a></p>
+<p><a href="#vrat">Lunar dates ↓</a> · <a href="#method">Calculation notes ↓</a></p>
 <form hidden><label>Choose a local date <input type="date" min="2027-01-01" max="2027-12-31" required></label> <button>Show day</button></form>
 <h2>Daily timings</h2><p>Scroll tables sideways for all timings. *Abhijit is the calculated midday interval. Wednesday exceptions vary by tradition.</p>{rows}
-<h2 id="vrat">Vrat &amp; lunar dates</h2><p>Ekadashi and Pradosh are estimates. Confirm your tradition before fasting. Purnima and Amavasya show exact lunar intervals to the nearest minute.</p>
-<label hidden>Show <select><option value="">All lunar dates</option><option value="0">Ekadashi</option><option value="1">Pradosh</option><option value="2">Purnima</option><option value="3">Amavasya</option></select></label>
-<div><table><thead><tr><th>Tithi<th>Starts<th>Ends<th>Observance estimate</thead><tbody>{events}</tbody></table></div>
+<h2 id="vrat">Lunar dates</h2><p>These are local Tithi intervals. Check your tradition for fasting and Parana dates.</p>
+<label hidden>Show <select><option value="">All lunar dates</option><option value="0">Ekadashi</option><option value="1">Trayodashi</option><option value="2">Purnima</option><option value="3">Amavasya</option></select></label>
+<div><table><thead><tr><th>Tithi<th>Starts<th>Ends</thead><tbody>{events}</tbody></table></div>
 <h2 id="method">How to read these times</h2><p>Calculated with Astronomy Engine 2.1.19 for {lat}°, {lon}° at sea level with local clock changes. The Sun’s upper limb sets the daylight boundaries. Local terrain and other calculation conventions may shift times. Rahu Kaal uses weekday eighths of daylight. Abhijit uses the eighth of fifteen daylight periods.</p>
-<p>Each Tithi spans 12° of Moon–Sun elongation. We flag Ekadashi at a single local sunrise and Trayodashi at a single sunset for Pradosh. Skipped or repeated cases need local review. The suggested next-day Parana falls after the first quarter of Dwadashi, within Dwadashi and the first fifth of daylight. Special rules such as Mahadwadashi and Vaishnava fasting are outside this estimate.</p>
+<p>Each Tithi spans 12° of Moon–Sun elongation.</p>
 <a href="../how-we-calculate-panchang.html">Panchang concepts</a> · <a href="#">Back to top ↑</a></main></body></html>'''
  (out/(slug(city)+'.html')).write_text(body)
  print(city,counts)
