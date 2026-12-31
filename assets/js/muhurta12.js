@@ -25,7 +25,49 @@ for(const key in types){
  const b=node('button',types[key],$('events'));b.dataset.event=key;
  b.onclick=()=>{event=key;$('search').requestSubmit()};
 }
-function paint(){for(const b of $('events').children)b.setAttribute('aria-pressed',String(b.dataset.event===event))}
+const stars='Ashwini|Bharani|Krittika|Rohini|Mrigashira|Ardra|Punarvasu|Pushya|Ashlesha|Magha|Purva Phalguni|Uttara Phalguni|Hasta|Chitra|Swati|Vishakha|Anuradha|Jyeshtha|Moola|Purva Ashadha|Uttara Ashadha|Shravana|Dhanishtha|Shatabhisha|Purva Bhadrapada|Uttara Bhadrapada|Revati'.split('|');
+const signs='Mesha Vrishabha Mithuna Karka Simha Kanya Tula Vrischika Dhanu Makara Kumbha Meena'.split(' ');
+let ranked=[],redraw=[];
+if(hi){
+ const words={pt:'जन्म नक्षत्र के अनुसार चुनें',first:'जन्म नक्षत्र',second:'साथी का नक्षत्र',help:'कुंडली से जन्म नक्षत्र और चरण चुनें। यह जानकारी साझा लिंक में नहीं जाती।',pc:'पंचक का समय हटाएँ',notice:'चातुर्मास, पितृ पक्ष, अधिक मास और खरमास में चारों कार्यों की तिथियाँ हटाई गई हैं। समय स्थानीय और अनुमानित है।',method:'सूर्योदय पर पंचांग की जाँच के बाद दिन में हर पाँच मिनट पर गणना होती है। राहुकाल व भद्रा हटाए जाते हैं। विवाह और गृह प्रवेश में गुरु व शुक्र अस्त की जाँच होती है। विवाह में लग्न से सप्तम राशि में सात मुख्य ग्रहों का अभाव देखा जाता है। यह आंशिक लग्न जाँच है। तारा बल २, ४, ६, ८, ९ और चंद्र बल १, ३, ६, ७, १०, ११ लिया गया है। कुंभ व मीन के चंद्रमा को पंचक माना है। पहले पसंदीदा तिथि, फिर लंबी अवधि को वरीयता है। रात्रि मुहूर्त शामिल नहीं हैं। अंतिम समय पुरोहित से जाँचें।'};
+ for(const k in words)$(k).textContent=words[k]
+}
+for(const i of [1,2]){
+ $('star'+i).add(new Option(L('No filter','सभी'),'-1'));
+ stars.forEach((name,n)=>$('star'+i).add(new Option(name,n)));
+ for(let j=1;j<=4;j++)$('pad'+i).add(new Option(j,j));
+}
+function personal(w){
+ if(w.panchak&&$('panchak').checked)return false;
+ for(const i of event==='marriage'?[1,2]:[1]){
+  const n=+$('star'+i).value;
+  if(n<0)continue;
+  const sign=Math.floor((n*4+Number($('pad'+i).value)-1)/9);
+  if(![2,4,6,8,9].includes((w.star-n+27)%9+1)||![1,3,6,7,10,11].includes((w.moon-sign+12)%12+1))return false;
+ }
+ return true
+}
+function minutes(s){return Number(s.slice(0,2))*60+Number(s.slice(3))}
+function score(w){return (w.preferred?2000:0)+minutes(w.end)-minutes(w.start)}
+function explanation(s){
+ if(!hi)return s;
+ return s.replace('Pitru Paksha / Shraddha','पितृ पक्ष / श्राद्ध').replace('Chaturmas','चातुर्मास').replace('Adhik Maas','अधिक मास').replace('Kharmas','खरमास').replace('Guru Asta','गुरु अस्त').replace('Shukra Asta','शुक्र अस्त').replace('No qualifying daylight interval','दिन में उपयुक्त समय उपलब्ध नहीं').replace('Nakshatra not auspicious','अनुपयुक्त नक्षत्र').replace('Vishti (Bhadra) Karana','विष्टि (भद्रा) करण').replace('Inauspicious Yoga','अशुभ योग').replace('Rikta Tithi','रिक्ता तिथि').replace('Shubh Tithi','शुभ तिथि').replace('Shubh Nakshatra','शुभ नक्षत्र').replace('Shubh Yoga','शुभ योग').replace(' avoided',' वर्जित');
+}
+let chosen='';
+function draw(){
+ ranked=[];selected=null;$('detail').replaceChildren();$('rank').replaceChildren();
+ for(const args of redraw)card(...args);
+ ranked.sort((a,b)=>score(b.w)-score(a.w));
+ if(ranked.length){
+  for(const x of ranked.slice(0,3)){
+   const b=node('button',fmt(new Date(x.day.date+'T12:00Z'),{day:'numeric',month:'short'})+' · '+x.w.start+' – '+x.w.end+' ↘',$('rank'));
+   b.onclick=()=>x.b.click()
+  }
+  if(!selected){const x=ranked[0];details(x.day,x.b,x.city,false)}
+ }
+}
+$('prefs').onchange=draw;
+function paint(){$('partner').hidden=event!=='marriage';for(const b of $('events').children)b.setAttribute('aria-pressed',String(b.dataset.event===event))}
 paint();
 async function get(path,params,signal){
  const r=await fetch(api+path+'?'+new URLSearchParams(params),{signal});
@@ -40,8 +82,19 @@ function details(day,btn,city,focus){
  else{
  node('strong',day.is_shubh?(day.quality==='excellent'?L('Preferred Tithi','पसंदीदा तिथि'):L('Candidate date','संभावित दिन')):L('Excluded at sunrise','सूर्योदय पर चयनित नहीं'),box);
  node('p',L('Sunrise ','सूर्योदय ')+day.sunrise+' · '+day.paksha+' '+day.tithi+' · '+L('Nakshatra','नक्षत्र')+' '+day.nakshatra+' · '+L('Yoga','योग')+' '+day.yoga+' · '+L('Karana','करण')+' '+day.karana,box);
+ if(day.is_shubh){
+  node('h3',L('Local daylight windows · approximate','दिन के संभावित स्थानीय समय'),box);
+  const slots=node('div','',box);slots.id='slots';
+  for(const w of day.windows){
+   const line=node('div','',slots);
+   node('strong',w.start+' – '+w.end,line);
+   node('span',signs[w.lagna]+' Lagna · '+stars[w.star],line);
+   if(w.panchak)node('small',L('Panchak','पंचक'),line);
+   if(+$('star1').value>=0||event==='marriage'&&+$('star2').value>=0)node('small','✓ Tara Bala · Chandra Bala',line)
+  }
+ }
  const list=node('ul','',box);
- for(const reason of day.is_shubh?day.reasons:day.exclusions)node('li',reason,list);
+ for(const reason of day.is_shubh?day.reasons:day.exclusions)node('li',explanation(reason),list);
  }
  node('a',L('Full Panchang for this date →','इस दिन का पंचांग →'),box).href=(hi?'/hi':'')+'/panchang.html?'+new URLSearchParams({city,date:day.date});
  if(focus)box.focus()
@@ -49,22 +102,31 @@ function details(day,btn,city,focus){
 function card(host,d,city){
  host.replaceChildren();const start=new Date(Date.UTC(d.year,d.month-1,1));
  node('h2',fmt(start,{month:'long',year:'numeric'}),host);
- node('strong',d.total_shubh_days+L(' matching dates',' संभावित दिन'),host);
+ const days=d.all_days.map(row=>{
+  if(!row.is_shubh)return row;
+  const windows=row.windows.filter(personal).sort((a,b)=>score(b)-score(a));
+  return {...row,windows,is_shubh:!!windows.length,quality:windows[0]?.preferred?'excellent':'good',exclusions:windows.length?[]:[L('No interval passes the selected personal or Panchak filters','चयनित शर्तों के अनुसार समय उपलब्ध नहीं')]}
+ });
+ node('strong',days.filter(r=>r.is_shubh).length+L(' matching dates',' संभावित दिन'),host);
  const grid=node('div','',host,'grid');
  for(const w of (hi?'र सोम मं बु गु शु श':'Su Mo Tu We Th Fr Sa').split(' '))node('b',w,grid);
  const list=node('div','',host);
- for(const [i,day] of d.all_days.entries()){
+ for(const [i,day] of days.entries()){
   const b=node('button',i+1,grid,day.is_shubh?(day.quality==='excellent'?'best':'yes'):'');
   if(!i)b.style.gridColumnStart=start.getUTCDay()+1;
   b.setAttribute('aria-label',day.date+' · '+(day.unavailable?'Unavailable':day.is_shubh?day.quality:'Excluded'));
   if(day.unavailable)b.textContent+=' ?';
-  b.onclick=()=>details(day,b,city,true);
+  b.onclick=()=>{chosen=day.date;details(day,b,city,true)};if(day.date===chosen)details(day,b,city,false);
   if(day.is_shubh){
    const a=node('a',(i+1)+' · '+day.nakshatra,list);a.href='#detail';a.onclick=e=>{e.preventDefault();b.click()};
-   if(!selected)details(day,b,city,false)
+   ranked.push({day,b,city,w:day.windows[0]})
   }
  }
- if(!d.total_shubh_days)node('p',L('Select a date to check its details.','विवरण के लिए तारीख चुनें।'),host)
+ for(const r of ['Chaturmas','Pitru Paksha / Shraddha','Adhik Maas','Kharmas','Guru Asta','Shukra Asta']){
+  const blocked=days.filter(x=>x.exclusions?.includes(r));
+  if(blocked.length)node('p',explanation(r)+' · '+blocked.length+L(' days excluded',' दिन वर्जित'),host)
+ }
+ if(!days.some(x=>x.is_shubh))node('p',L('Select a date to check its details.','विवरण के लिए तारीख चुनें।'),host)
 }
 function link(city,y,m){
  const u=new URL(location.href);u.search=new URLSearchParams({city,year:y,month:m,event,lang:hi?'hi':'en'});u.hash='';
@@ -74,7 +136,7 @@ async function load(){
  const city=$('city').value.trim(),y=+$('year').value,m=+$('month').value;
  if(!city||!$('search').reportValidity())return;
  const id=++serial;controller?.abort();controller=new AbortController();const {signal}=controller,timer=setTimeout(()=>controller.abort(),35000);
- paint();$("share").textContent=L("Copy calendar link","लिंक कॉपी करें");selected=null;$('months').replaceChildren();$('detail').replaceChildren();$('share').disabled=true;
+ paint();chosen='';redraw=[];$("rank").replaceChildren();$("share").textContent=L("Copy calendar link","लिंक कॉपी करें");selected=null;$('months').replaceChildren();$('detail').replaceChildren();$('share').disabled=true;
  $('status').textContent=L('Checking city and dates…','शहर और तिथियाँ जाँच रहे हैं…');
  try{
   const loc=cities.get(city)||(await get('panchanga/daily',{city,date:y+'-'+String(m).padStart(2,'0')+'-01'},signal)).location;
@@ -90,8 +152,8 @@ async function load(){
    try{
     const d=months.get(key)||await get('muhurat/shubh-dates',params,signal);
     if(id!==serial)return;
-    if(d.event_type!==event||d.month!==month||d.year!==year||d.all_days?.length!==new Date(Date.UTC(year,month,0)).getUTCDate()||d.all_days.some(r=>!r.unavailable&&(!r.sunrise||!Array.isArray(r.exclusions))))throw Error();
-    months.set(key,d);card(host,d,city)
+    if(d.screen_version!==13||d.event_type!==event||d.month!==month||d.year!==year||d.all_days?.length!==new Date(Date.UTC(year,month,0)).getUTCDate()||d.all_days.some(r=>!r.unavailable&&(!r.sunrise||!Array.isArray(r.exclusions))))throw Error();
+    months.set(key,d);redraw.push([host,d,city]);draw()
    }catch{
     if(id!==serial)return;
     host.textContent=fmt(start,{month:'long',year:'numeric'})+L(' · Data unavailable. Try again.',' · डेटा उपलब्ध नहीं है। पुनः प्रयास करें।')
