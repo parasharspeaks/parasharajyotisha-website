@@ -27,6 +27,12 @@ function showDay(scroll){
     v.textContent=row.cells[i].textContent;box.append(name,v);grid.append(box);
   }
   focus.append(grid);
+  if(new Date(date+'T12:00:00Z').getUTCDay()===3){
+    const note=document.createElement('p');
+    note.style.color='inherit';
+    note.textContent='Wednesday exception · The midday interval is shown for calculation only. Traditions that exclude Wednesday observe no Abhijit Muhurta today.';
+    focus.append(note);
+  }
   const city=document.querySelector('nav strong').textContent;
   const link=document.createElement('a');
   link.style.cssText='color:white;display:inline-block;margin-top:12px';
