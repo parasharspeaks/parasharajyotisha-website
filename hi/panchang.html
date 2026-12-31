@@ -280,7 +280,7 @@ html[data-theme="light"] .pj-lang-switch .active{background:#9E2028;color:#fff}
   </form>
   <div class="tool-help"><span>✓ शहर के अनुसार समय</span><span>✓ साइन-अप नहीं</span><span>✓ तारीख चुनें</span><span>✓ साझा करने योग्य परिणाम</span></div>
   <div class="panchang-status" id="pj-status" role="status" aria-live="polite">आज का पंचांग लोड हो रहा है…</div>
-  <div class="panchang-result" id="pj-result" aria-live="polite">
+  <p style="margin:18px 0"><a id="find-muhurta" style="display:inline-block;padding:12px 18px;background:#862332;color:white;border-radius:22px" href="/shubh-muhurta.html?lang=hi">विवाह, वाहन, संपत्ति व गृह प्रवेश के शुभ दिन →</a></p><div class="panchang-result" id="pj-result" aria-live="polite">
     <div class="result-placeholder"><strong>आपका दैनिक पंचांग यहाँ दिखाई देगा।</strong><span>तिथि · नक्षत्र · योग · करण · वार · सूर्योदय · राहु काल · मुहूर्त</span></div>
   </div>
 </div>
@@ -463,6 +463,7 @@ html[data-theme="light"] .pj-lang-switch .active{background:#9E2028;color:#fff}
       let data;
       data=await getJson(`/panchanga/daily?date=${encodeURIComponent(date)}&city=${encodeURIComponent(city)}`);
       if(id11!==req11)return;render(data,{city,date});
+      $('find-muhurta').href='/shubh-muhurta.html?'+new URLSearchParams({city,year:date.slice(0,4),month:date.slice(5,7),lang:'hi'});
       window.PJLocal?.success(city,data.location?.timezone);
     }catch(e){
       if(id11!==req11||window.PJLocal?.failure())return;console.error(e); $('pj-status').textContent=e.name==='AbortError'?'पंचांग सेवा ने बहुत समय लिया। कृपया फिर प्रयास करें।':(e.message||'पंचांग लोड नहीं हो सका। शहर की वर्तनी जाँचें और फिर प्रयास करें।'); $('pj-status').className='panchang-status bad';
