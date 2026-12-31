@@ -2784,6 +2784,24 @@ function renderKundli(name,bcRaw,ygRaw,dsRaw,meta={},skipScroll=false){
     <div class="spirit"><div class="spirit-icon">☉</div><div class="spirit-text">Your birth chart is a sacred map — not of fate, but of potential. Start by reading the highlighted Lagna sign, then see where each planet name is placed. For deeper interpretation including Navamsa, Antardasha, remedies and life predictions — consider a personal reading.</div><div class="spirit-attr">— Parashar Jyotisha</div><a href="/#contact" target="_blank" rel="noopener noreferrer" class="fbtn">Request Free Consultation ↗</a></div>`;
   el.classList.add('show');
   if(typeof window.pjRenderKundliAccountCard==='function') window.pjRenderKundliAccountCard();
+  // Share only derived indices with the planner tab after an explicit click.
+  const longitude14=Number(moonPlanet.longitude);
+  if('BroadcastChannel' in window && window.crypto?.randomUUID && lagN>=1 && lagN<=12 &&
+      moonPlanet.longitude!=null && String(moonPlanet.longitude).trim() && longitude14>=0 && longitude14<360){
+    const part=Math.floor(longitude14*108/360);
+    const data14={star:Math.floor(part/4),pada:part%4+1,asc:lagN-1};
+    const go=document.createElement('button');
+    go.type='button';go.className='fbtn';go.style.cssText='padding:12px 18px;margin:10px 0;color:white;background:#802632;border-radius:14px;cursor:pointer;white-space:normal';
+    const hindi=document.documentElement.lang.startsWith('hi');
+    go.textContent=hindi?'इस कुंडली से शुभ मुहूर्त देखें ↗':'Use my birth star, Pada & Lagna for Muhurta ↗';
+    go.onclick=()=>{
+      const id=crypto.randomUUID(),channel=new BroadcastChannel('pj14-'+id);
+      const timer=setTimeout(()=>channel.close(),60000);
+      channel.onmessage=e=>{if(e.data==='ready'){channel.postMessage(data14);clearTimeout(timer);channel.close()}};
+      window.open('/shubh-muhurta.html?lang='+(hindi?'hi':'en')+'#chart-'+id,'_blank','noopener,noreferrer');
+    };
+    el.querySelector('#pj-kundli-account-card')?.before(go);
+  }
   if(!skipScroll) el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
