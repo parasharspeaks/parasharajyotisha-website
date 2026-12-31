@@ -2954,6 +2954,15 @@ html[data-theme="light"] .pj-verify-copy{
 }
 </style>
 <!-- PJ_ACCOUNT_VERIFICATION_UX_V1_STYLES_END -->
+<link rel="stylesheet" href="/assets/css/mobile-experience.css?v=20261030">
+<link rel="stylesheet" href="/assets/css/home-refresh.css?v=20261124"/>
+<link rel="stylesheet" href="/assets/css/day-board.css?v=20261126">
+<link rel="stylesheet" href="/assets/css/upcoming-events.css?v=20261126-2">
+<style>
+@media (prefers-reduced-motion: reduce), (max-width:768px) {
+  .hero-stars span { animation:none!important; opacity:.35 }
+}
+</style>
 </head>
 <body data-home-refresh="true">
 <div class="cosmos-bg"></div>
@@ -3101,10 +3110,11 @@ html[data-theme="light"] .pj-verify-copy{
 </div>
 
 <!-- ════════ HERO ════════ -->
+<main>
 <section class="hero" id="home">
 <div class="hero-stars" id="stars"></div>
 <div class="hero-glow"></div>
-<div class="hero-art"><img alt="Lord Ganesha - auspicious beginning" src="assets/images/ganesha-dark.jpg" loading="eager" fetchpriority="high" decoding="async"/></div>
+<div class="hero-art"><picture><source media="(max-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="/><img alt="Lord Ganesha - auspicious beginning" src="assets/images/ganesha-dark.jpg" loading="eager" fetchpriority="high" decoding="async"/></picture></div>
 <div class="hero-content">
 <div class="hero-overline">Free Vedic Astrology Tools · Daily Panchang</div>
 <h1 class="hero-title">Understand Your Chart. <br/><em>Choose Better Timing.</em></h1>
@@ -3239,7 +3249,7 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="container" style="margin-top:5rem;">
 <div class="guidance-grid">
 <div class="guidance-image reveal">
-<img alt="Vedic divine guidance artwork" loading="lazy" src="assets/images/durga-guidance.webp"/ decoding="async">
+<img alt="Vedic divine guidance artwork" loading="lazy" src="assets/images/durga-guidance.webp" decoding="async"/>
 <div class="guidance-image-text">
           "What if the unique moment of your birth holds a message
           encoded in stars — waiting for you to decode it?"
@@ -3318,7 +3328,7 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="container" style="margin-top:5rem;">
 <div class="about-grid">
 <div class="about-portrait reveal">
-<img alt="Guru Brihaspati artwork" loading="lazy" src="assets/images/guru-jupiter.webp"/ decoding="async">
+<img alt="Guru Brihaspati artwork" loading="lazy" src="assets/images/guru-jupiter.webp" decoding="async"/>
 <div class="about-exp">
 <div class="about-exp-num">15+</div>
 <div class="about-exp-label">Years of Practice</div>
@@ -3449,21 +3459,21 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="consultation-section-title"><span class="n">01</span><span>Contact details</span></div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">Full Name</label>
+<label class="f-label" for="cf-name">Full Name</label>
 <input autocomplete="name" class="f-input" id="cf-name" maxlength="80" name="name" placeholder="Your name" required="" type="text"/>
 </div>
 <div class="f-group">
-<label class="f-label">Phone / WhatsApp</label>
+<label class="f-label" for="cf-phone">Phone / WhatsApp</label>
 <input autocomplete="tel" class="f-input" id="cf-phone" inputmode="tel" maxlength="20" name="phone" placeholder="Enter phone / WhatsApp number" required="" type="tel"/>
 </div>
 </div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">Email</label>
+<label class="f-label" for="cf-email">Email</label>
 <input autocomplete="email" class="f-input" id="cf-email" maxlength="120" name="email" placeholder="Enter your email" required="" type="email"/>
 </div>
 <div class="f-group">
-<label class="f-label">Service</label>
+<label class="f-label" for="cf-service">Service</label>
 <select class="f-select" id="cf-service" name="service" required="">
 <option value="">Select a service...</option>
 <option>Basic Consultation</option>
@@ -3481,37 +3491,37 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="consultation-section-title"><span class="n">02</span><span>Birth details</span></div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">Date of Birth</label>
+<label class="f-label" for="cf-dob">Date of Birth</label>
 <input class="f-input" id="cf-dob" name="dateOfBirth" required="" type="date"/>
 </div>
 <div class="f-group">
-<label class="f-label">Time of Birth</label>
+<label class="f-label" for="cf-birth-time">Time of Birth</label>
 <input class="f-input" id="cf-birth-time" name="birthTime" type="time"/>
 </div>
 </div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">Birth Place / City</label>
+<label class="f-label" for="cf-place">Birth Place / City</label>
 <input autocomplete="address-level2" class="f-input" id="cf-place" maxlength="80" name="place" placeholder="e.g. Bareilly" required="" type="text"/>
 </div>
 <div class="f-group">
-<label class="f-label">District</label>
+<label class="f-label" for="cf-district">District</label>
 <input class="f-input" id="cf-district" maxlength="80" name="district" placeholder="e.g. Bareilly" required="" type="text"/>
 </div>
 </div>
 <div class="f-row">
 <div class="f-group">
-<label class="f-label">State</label>
+<label class="f-label" for="cf-state">State</label>
 <input autocomplete="address-level1" class="f-input" id="cf-state" maxlength="80" name="state" placeholder="e.g. Uttar Pradesh" required="" type="text"/>
 </div>
 <div class="f-group">
-<label class="f-label">Country</label>
+<label class="f-label" for="cf-country">Country</label>
 <input autocomplete="country-name" class="f-input" id="cf-country" maxlength="80" name="country" required="" type="text" value="India"/>
 </div>
 </div>
 <div class="consultation-section-title"><span class="n">03</span><span>Your guidance request</span></div>
 <div class="f-group">
-<label class="f-label">Your Question / Message</label>
+<label class="f-label" for="cf-message">Your Question / Message</label>
 <textarea class="f-textarea" id="cf-message" maxlength="1200" name="message" placeholder="Tell us what guidance you're seeking..." required=""></textarea>
 </div>
 <div class="verification-box">
@@ -3537,6 +3547,7 @@ html[data-theme="light"] .pj-verify-copy{
 
 <button class="pj-quick-find" id="pjQuickFind" type="button" aria-label="Find a tool or page">⌕ <span>Find a tool</span></button>
 <!-- ════════ FOOTER ════════ -->
+</main>
 <footer class="footer">
 <div class="footer-grid">
 <div>
@@ -3600,7 +3611,7 @@ const CONSULTATION_SUBMIT_URL =
 
 // ─── Star field ───
 const starsEl = document.getElementById('stars');
-for (let i = 0; i < 80; i++) {
+for (let i = 0; i < 24; i++) {
   const s = document.createElement('span');
   s.style.cssText = `
     left: ${Math.random()*100}%;
@@ -4498,12 +4509,8 @@ html[data-theme="light"] .pj-quick-find{background:rgba(255,249,239,.96);color:#
 </div>
 <!-- PJ_ACCOUNT_VERIFICATION_UX_V1_MODAL_END -->
 
-<link rel="stylesheet" href="/assets/css/mobile-experience.css?v=20261030">
 <script src="/assets/js/mobile-experience.js?v=20261030" defer></script>
-<link rel="stylesheet" href="/assets/css/home-refresh.css?v=20261124"/>
 <script src="/assets/js/home-refresh.js?v=20261126" defer></script>
-<link rel="stylesheet" href="/assets/css/day-board.css?v=20261126">
-<link rel="stylesheet" href="/assets/css/upcoming-events.css?v=20261126-2">
 <script src="/assets/js/upcoming-events.js?v=20261126-2" defer></script>
 <script src="/assets/js/day-board.js?v=20261126" defer></script>
 </body>
