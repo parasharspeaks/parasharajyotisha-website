@@ -59,7 +59,7 @@ def page(city,lat,lon,zone='Asia/Kolkata'):
 <link rel="canonical" href="https://parasharajyotisha.com/calendar-2027/{slug(city)}.html"><link rel="stylesheet" href="calendar.css"><script defer src="calendar.js?v=8"></script></head>
 <body data-zone="{zone}"><header><a href="../">☀ Parashar Jyotisha</a><a href="../panchang.html">Full daily Panchang →</a></header>
 <main><small>HINDU CALENDAR · 2027</small><h1>{city} Panchang</h1><p>Local time · {zone} · 24-hour clock</p><nav aria-label="Change city">{nav}</nav>
-<p><a href="#vrat">Lunar dates ↓</a> · <a href="#method">Calculation notes ↓</a></p>
+{'<p><a href="/ekadashi-2027.html">Delhi Ekadashi 2027</a> · <a href="/festivals-2027.html">India festivals 2027</a></p>' if city=='Delhi' else ''}<p><a href="#vrat">Lunar dates ↓</a> · <a href="#method">Calculation notes ↓</a></p>
 <form hidden><label>Choose a local date <input type="date" min="2027-01-01" max="2027-12-31" required></label> <button>Show day</button></form>
 <section id="local-times"><h2 style="font-size:1.55rem">{city} Rahu Kaal &amp; Abhijit Muhurat</h2><article id="day-focus" aria-live="polite" hidden style="background:#50232a;color:#fff8ea;padding:1rem;border-radius:16px;scroll-margin-top:16px"></article><p><a href="../rahu-kaal.html">Rahu Kaal guide</a> · <a href="../abhijit-muhurta.html">Abhijit guide</a> · <a href="../transits-2027/">2027 transits</a></p></section><p>Scroll tables sideways for all timings. *Abhijit is the calculated midday interval. Wednesday exceptions vary by tradition.</p>{rows}
 <h2 id="vrat">Lunar dates</h2><p>These are local Tithi intervals. Check your tradition for fasting and Parana dates.</p>
