@@ -15,6 +15,8 @@ function showDay(scroll){
 const target=document.getElementById(location.hash.slice(1));
 document.querySelectorAll('details').forEach(d=>d.open=d===target||d.contains(target));
 input.value=today<input.min?input.min:today>input.max?input.max:today;
+const requested=new URLSearchParams(location.search).get('date');
+if(/^2027-\d{2}-\d{2}$/.test(requested||'')&&document.getElementById('d'+requested.slice(5).replace('-','')))input.value=requested;
 form.hidden=false;
 showDay(false);
 form.addEventListener('submit',e=>{e.preventDefault();showDay(true)});
