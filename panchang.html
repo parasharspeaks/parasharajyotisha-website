@@ -280,7 +280,7 @@ html[data-theme="light"] .pj-lang-switch .active{background:#9E2028;color:#fff}
   </form>
   <div class="tool-help"><span>✓ City-aware timings</span><span>✓ No signup</span><span>✓ Date selection</span><span>✓ Shareable result</span></div>
   <div class="panchang-status" id="pj-status" role="status" aria-live="polite">Loading today’s Panchang…</div>
-  <div class="panchang-result" id="pj-result" aria-live="polite">
+  <p style="margin:18px 0"><a id="find-muhurta" style="display:inline-block;padding:12px 18px;background:#862332;color:white;border-radius:22px" href="/shubh-muhurta.html">Find dates for marriage, vehicle purchase, property &amp; Griha Pravesh →</a></p><div class="panchang-result" id="pj-result" aria-live="polite">
     <div class="result-placeholder">
       <strong>Your daily Panchang will appear here.</strong>
       <span>Tithi · Nakshatra · Yoga · Karana · Vara · Sunrise · Rahu Kaal · Muhurta</span>
@@ -437,6 +437,7 @@ html[data-theme="light"] .pj-lang-switch .active{background:#9E2028;color:#fff}
       let data;
       data=await getJson(`/panchanga/daily?date=${encodeURIComponent(date)}&city=${encodeURIComponent(city)}`);
       if(id11!==req11)return;render(data,{city,date});
+      $('find-muhurta').href='/shubh-muhurta.html?'+new URLSearchParams({city,year:date.slice(0,4),month:date.slice(5,7),lang:'en'});
       window.PJLocal?.success(city,data.location?.timezone);
     }catch(e){
       if(id11!==req11||window.PJLocal?.failure())return;console.error(e); $('pj-status').textContent=e.name==='AbortError'?'Panchang service took too long. Please try again.':(e.message||'Could not load Panchang. Please check the city and try again.'); $('pj-status').className='panchang-status bad';
