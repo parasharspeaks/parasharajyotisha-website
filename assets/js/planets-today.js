@@ -43,8 +43,8 @@ async function calculate(){
  const q=new URLSearchParams({dob:$('date').value,tob:$('time').value,city:$('city').value.trim()});
  try{const r=await fetch('https://vedic-horoscope-api-production.up.railway.app/api/v1/kundli/birth-chart?'+q,{signal:active.signal});if(!r.ok)throw Error('The calculation service could not resolve this request. Use today or a past date and check the city and time, then try again.');const j=await r.json();const d=j.data;
  if(!d||!d.birth_info||!d.birth_info.timezone||!Number.isFinite(d.lagna?.degree)||!Array.isArray(d.planets)||!Object.keys(short).every(n=>d.planets.some(p=>p.name===n&&Number.isFinite(p.longitude))))throw Error('The service returned incomplete positions. Please try again.');
- if(token!==request)return;d.planets=d.planets.filter(p=>Object.hasOwn(short,p.name));render(d);lastCity=$('city').value.trim();$('status').textContent='Chart updated. Check the resolved city and timezone below.';
- }catch(e){if(token===request)$('status').textContent=e.name==='AbortError'?'The calculation took too long. Please try again.':e.message;}finally{clearTimeout(timer);if(token===request)$('calculate').disabled=false;}
+ if(token!==request)return;d.planets=d.planets.filter(p=>Object.hasOwn(short,p.name));render(d);lastCity=q.get('city');window.PJLocal?.success(lastCity,zone);$('status').textContent='Chart updated. Check the resolved city and timezone below.';
+ }catch(e){if(token===request&&window.PJLocal?.failure())return;if(token===request)$('status').textContent=e.name==='AbortError'?'The calculation took too long. Please try again.':e.message;}finally{clearTimeout(timer);if(token===request)$('calculate').disabled=false;}
 }
 $('controls').onsubmit=e=>{e.preventDefault();calculate();};
 // Hide the previous result immediately when its input moment is edited.
@@ -53,5 +53,6 @@ for(const name of ['north','south'])$(name).onclick=()=>{style=name;for(const n 
 function shift(days){if(!$('date').value)return;const d=new Date($('date').value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);const value=d.toISOString().slice(0,10);if(value>today()){$('status').textContent='Future dates are not yet supported by the calculation service.';return;}$('date').value=value;calculate();}
 $('previous').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 $('now').onclick=async()=>{if($('city').value.trim()!==lastCity){await calculate();if($('results').hidden)return;}setNow();calculate();};$('now').title='Set the current date and time in the selected city’s timezone.';
-$('print').onclick=()=>window.print();setNow();calculate();
+$('print').onclick=()=>window.print();
+if(window.PJLocal)PJLocal.start($('city'),null,z=>{zone=z;setNow();calculate()});else{setNow();calculate()}
 })();
