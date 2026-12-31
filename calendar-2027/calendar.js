@@ -10,7 +10,33 @@ function showDay(scroll){
   document.querySelector('.selected')?.classList.remove('selected');
   row.closest('details').open=true;
   row.classList.add('selected');
-  if(scroll)row.scrollIntoView({block:'center'});
+  const focus=document.querySelector('#day-focus');
+  if(!focus)return;
+  const date=input.value;
+  const caption=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',dateStyle:'full'}).format(new Date(date+'T12:00:00Z'));
+  focus.hidden=false;
+  focus.replaceChildren();
+  const heading=document.createElement('strong');
+  heading.textContent=caption+' · '+row.cells[1].textContent;
+  focus.append(heading);
+  const grid=document.createElement('div');
+  grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;overflow:visible';
+  for(const [name,i] of [['Rahu Kaal',4],['Abhijit interval',5],['Sunrise',2],['Sunset',3]]){
+    const box=document.createElement('span'),v=document.createElement('strong');
+    v.style.cssText='display:block;color:#ffdc96;font-size:1.2rem';
+    v.textContent=row.cells[i].textContent;box.append(name,v);grid.append(box);
+  }
+  focus.append(grid);
+  const city=document.querySelector('nav strong').textContent;
+  const link=document.createElement('a');
+  link.style.cssText='color:white;display:inline-block;margin-top:12px';
+  link.href='../panchang.html?'+new URLSearchParams({city,date});link.textContent='Full Panchang for this date →';focus.append(link);
+  document.querySelectorAll('nav a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('date',date);a.href=u.href});
+  if(scroll){
+   const u=new URL(location.href);u.searchParams.set('date',date);u.hash='';
+   if(location.protocol.startsWith('http'))history.replaceState(null,'',u);
+   focus.scrollIntoView({block:'nearest'});
+  }
 }
 const target=document.getElementById(location.hash.slice(1));
 document.querySelectorAll('details').forEach(d=>d.open=d===target||d.contains(target));
