@@ -1,0 +1,26 @@
+#events{position:sticky;top:0;z-index:5;background:#fbf6edf5;padding:8px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#events button{min-height:45px;padding:8px 4px;box-shadow:0 3px 10px #58221009}
+#detail,#saved15,#months,#rank{scroll-margin-top:125px}
+#saved15{margin:14px 0;border-radius:16px;border:1px solid #dcc29e;padding:12px 16px;background:#fffdf8}
+#saved15 summary{color:#74212b;font-weight:700}
+#compare15{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px}
+#compare15 section{padding:14px;border-radius:14px;background:#f7eedc;overflow-wrap:anywhere}
+#compare15 p{margin:4px 0}
+#compare15 b{font-size:1.35rem;color:#7c2130}
+.row15{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid #e9d8bb}
+.row15 label{display:flex;align-items:center;overflow-wrap:anywhere;font-size:.92rem;cursor:pointer}
+.row15 input{min-width:19px;height:20px;accent-color:#812831}
+.row15 button{padding:7px 10px;font-size:.85rem}
+#slots .tools15,.tools15{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 0;background:transparent}
+.tools15 a,.tools15 button,#card15 a{display:inline-flex;align-items:center;justify-content:center;font:600 .84rem/1.25 system-ui;background:#fffdf9;color:#74212b;border:1px solid #cfac7a;border-radius:12px;padding:9px;min-height:40px;text-decoration:none}
+.tools15 [aria-pressed=true],.tools15 :is(a,button):hover{background:#70212b;color:white}
+.tools15 output{font-size:.85rem}
+#card15{border:1px solid #ceb28b;border-radius:20px;width:min(94%,460px);background:#fff9ef;color:#472522}
+#card15::backdrop{background:#2f141592}
+#preview15 canvas{width:100%;max-height:59vh;object-fit:contain}
+#card15 p{font-size:.9rem}
+#card15 a{background:#185b42;color:white}
+#card15 form{margin:0;justify-content:space-between;align-items:center}
+#related15{display:flex;flex-wrap:wrap;gap:12px 22px;padding:18px 0}
+#related15 a{font-weight:600}
+@media(max-width:650px){#events{grid-template-columns:1fr 1fr}#events button{font-size:.86rem}header{gap:6px;flex-wrap:wrap}#events{padding:5px 0}}
