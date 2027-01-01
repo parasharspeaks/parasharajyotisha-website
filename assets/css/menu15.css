@@ -22,3 +22,10 @@ html[data-theme=dark] #mu15menu a:is(:hover,:focus-visible){background:#493031}
 @media(max-width:930px){#nav #navLinks>li>a.m13:not(.nav-cta-btn){padding-inline:7px!important}#nav .m13 svg{display:none}}
 @media(max-width:355px){#nav .m13 i{display:none}}
 @media(min-width:1631px) and (max-width:1780px){#nav #navLinks>li:has(.pj-nav-find){display:none!important}}
+
+#mu15menu,.directory16{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-sizing:border-box;width:min(670px,96vw);padding:12px}
+#mu15menu section,.directory16 section{margin:0;padding:4px;min-width:0}
+#mu15menu strong,.directory16 strong{display:block;color:#a56a27;padding:7px 9px;font:700 13px system-ui;letter-spacing:.04em}
+#mu15menu section a:nth-child(n),.directory16 a{display:flex;align-items:center;padding:9px;min-height:42px;box-sizing:border-box;justify-content:start;margin:0;border:0;border-radius:10px;text-decoration:none;color:inherit;font:600 14px/1.35 system-ui}
+#mu15menu section a:hover,.directory16 a:hover,.directory16 [aria-current]{background:#992535!important;color:white!important}
+@media(max-width:650px){#mu15menu,.directory16{grid-template-columns:1fr;padding:6px;gap:0}#mu15menu section,.directory16 section{display:grid;grid-template-columns:1fr 1fr}#mu15menu strong,.directory16 strong{grid-column:1/-1}}
