@@ -21,3 +21,8 @@ tbody th{position:sticky;left:0}
 [data-kind] td:last-child{white-space:normal;min-width:15rem}
 tr.selected>*{background:#ffdf91;color:#50220e}
 @media(max-width:600px){header{font-size:.82rem}details{padding:.4rem}main{padding:1rem}td,th{padding:.55rem;font-size:.85rem}input{display:block}}
+
+/* Compact page proportions */
+html body h1{font-size:clamp(1.75rem,3.2vw,2.5rem)!important;line-height:1.17!important;letter-spacing:-.015em}
+h2{font-size:clamp(1.35rem,2.1vw,1.75rem);line-height:1.24}
+body main,body header{padding-block:13px}body main h2{margin-top:1.15rem}body main p{margin-block:.7em}
