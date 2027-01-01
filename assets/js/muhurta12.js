@@ -92,6 +92,15 @@ function personal(w){
  return true
 }
 function minutes(s){return Number(s.slice(0,2))*60+Number(s.slice(3))}
+const R=window.ratings17;
+R.legend($('legend'));
+$('rules17').textContent=L('Green dates have a clear matching window. Yellow means all matches carry cautions. Red dates are excluded for this event. Black marks Chaturmas or Pitru Paksha exclusions. Uncoloured dates are filtered or unavailable.','हरे दिन में बिना चेतावनी का समय है। पीले दिन के सभी समय में सावधानी है। लाल दिन इस कार्य के लिए वर्जित हैं। काला चातुर्मास या पितृ पक्ष के कारण वर्जित दिन है। बिना रंग के दिन फ़िल्टर हुए हैं या जानकारी उपलब्ध नहीं है।');
+const slotRate=w=>w.cautions?.length?'yellow':'green';
+function dayRate(d){
+ if(d.unavailable||d.filtered)return '';
+ if(d.is_shubh)return d.windows.some(w=>slotRate(w)==='green')?'green':'yellow';
+ return d.exclusions?.some(r=>['Chaturmas','Pitru Paksha / Shraddha'].includes(r))?'black':'red'
+}
 function score(w){return (w.preferred?2000:0)+minutes(w.end)-minutes(w.start)}
 function explanation(s){
  if(!hi)return s;
@@ -105,7 +114,7 @@ function draw(){
  ranked.sort((a,b)=>score(b.w)-score(a.w));
  if(ranked.length){
   for(const x of ranked.slice(0,3)){
-   const b=node('button',localDate(x.w)+' · '+x.w.start+' – '+x.w.end+' ↘',$('rank'));
+   const b=node('button',localDate(x.w)+' · '+x.w.start+' – '+x.w.end+' ↘',$('rank'));R.mark(b,slotRate(x.w));
    b.onclick=()=>x.b.click()
   }
   if(!selected){const x=ranked[0];details(x.day,x.b,x.city,false)}
@@ -127,13 +136,13 @@ function details(day,btn,city,focus){
  node('h2',fmt(d,{dateStyle:'full'})+' · '+types[event],box);
  if(day.unavailable)node('p',L('Sunrise unavailable','सूर्योदय उपलब्ध नहीं'),box);
  else{
- node('strong',day.is_shubh?(day.quality==='excellent'?L('Preferred Tithi','पसंदीदा तिथि'):L('Candidate date','संभावित दिन')):L('No matching window','समय उपलब्ध नहीं'),box);
+ R.badge(box,dayRate(day));box.append(' ');node('strong',day.is_shubh?(day.quality==='excellent'?L('Preferred Tithi','पसंदीदा तिथि'):L('Candidate date','संभावित दिन')):L('No matching window','समय उपलब्ध नहीं'),box);
  node('p',L('Sunrise ','सूर्योदय ')+day.sunrise+' · '+day.paksha+' '+day.tithi+' · '+L('Nakshatra','नक्षत्र')+' '+day.nakshatra+' · '+L('Yoga','योग')+' '+day.yoga+' · '+L('Karana','करण')+' '+day.karana,box);
  if(day.is_shubh){
   node('h3',L('Local windows · approximate','संभावित स्थानीय समय'),box);
   const slots=node('div','',box);slots.id='slots';
   for(const w of day.windows){
-   const line=node('div','',slots,w.period);
+   const line=node('div','',slots,w.period);R.mark(line,slotRate(w));R.badge(line,slotRate(w));
    node('small',periodNames[w.period]+' · '+localDate(w),line);
    node('strong',w.start+' – '+w.end,line);
    node('span',signs[w.lagna]+' Lagna · '+stars[w.star],line);
@@ -159,7 +168,7 @@ function card(host,d,city){
   if(!row.is_shubh&&!row.night_windows?.length)return row;
   const all=[...row.windows.map(w=>({...w,period:'day'})),...row.night_windows.map(w=>({...w,period:'night'}))];
   const windows=all.filter(personal).sort((a,b)=>score(b)-score(a));
-  return {...row,windows,is_shubh:!!windows.length,quality:windows[0]?.preferred?'excellent':'good',exclusions:windows.length?[]:[L('No interval passes the selected time and personal filters','चयनित शर्तों के अनुसार समय उपलब्ध नहीं')]}
+  return {...row,filtered:!windows.length,windows,is_shubh:!!windows.length,quality:windows[0]?.preferred?'excellent':'good',exclusions:windows.length?[]:[L('No interval passes the selected time and personal filters','चयनित शर्तों के अनुसार समय उपलब्ध नहीं')]}
  });
  node('strong',days.filter(r=>r.is_shubh).length+L(' matching dates',' संभावित दिन'),host);
  const grid=node('div','',host,'grid');
@@ -167,8 +176,8 @@ function card(host,d,city){
  const list=node('div','',host);
  for(const [i,day] of days.entries()){
   const b=node('button',i+1,grid,day.is_shubh?(day.quality==='excellent'?'best':'yes'):'');
-  if(!i)b.style.gridColumnStart=start.getUTCDay()+1;
-  b.setAttribute('aria-label',day.date+' · '+(day.unavailable?'Unavailable':day.is_shubh?day.quality:'Excluded'));
+  const rate=dayRate(day);R.mark(b,rate);if(!i)b.style.gridColumnStart=start.getUTCDay()+1;
+  b.setAttribute('aria-label',day.date+' · '+(R.names[rate]||(day.filtered?L('Filtered','फ़िल्टर'):L('Unavailable','अनुपलब्ध'))));
   if(day.unavailable)b.textContent+=' ?';
   b.onclick=()=>{chosen=day.date;details(day,b,city,true)};if(day.date===chosen)details(day,b,city,false);
   if(day.is_shubh){
