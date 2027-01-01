@@ -8,8 +8,8 @@
   if(!active)return;
   const r=active.getBoundingClientRect();
   if(!r.width||r.bottom<0){close();return}
-  menu.style.left=Math.max(6,Math.min(r.left,document.documentElement.clientWidth-menu.offsetWidth-6))+'px';
-  menu.style.top=r.bottom+5+'px'
+  menu.style.left=Math.max(6,Math.min(r.left+(r.width-menu.offsetWidth)/2,document.documentElement.clientWidth-menu.offsetWidth-6))+'px';
+  menu.style.maxHeight=Math.max(100,innerHeight-r.bottom-18)+'px';menu.style.top=r.bottom+5+'px'
  }
  function show(a){
   close();active=a;a.setAttribute('aria-expanded','true');menu.hidden=false;position()
