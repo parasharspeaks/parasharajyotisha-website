@@ -14,3 +14,13 @@ td,th{padding:.75rem;text-align:left;border-bottom:1px solid #dec9ab}
 thead{background:#f3e4cb}textarea,select,button{padding:.65rem;border:1px solid #936754;background:white;border-radius:8px;font:inherit}
 textarea{width:100%;font:1rem/1.5 monospace}button{color:white;background:#792818}
 @media(max-width:520px){header{font-size:.83rem}td,th{padding:.45rem;font-size:.85rem}body{font-size:1rem}}
+
+/* Compact page proportions */
+html body h1{font-size:clamp(1.75rem,3.2vw,2.5rem)!important;line-height:1.17!important;letter-spacing:-.015em}
+h2{font-size:clamp(1.35rem,2.1vw,1.75rem);line-height:1.24}
+body{font-size:1rem;line-height:1.58}
+body main{padding-block:14px}
+body main h2{margin:1.15rem 0 .55rem}
+body :is(.band,blockquote,details){padding:13px;margin-block:12px}
+body main p{margin-block:.7em}
+
