@@ -230,7 +230,7 @@ html[data-theme="light"] .navlinks .cta{
 }
 
 </style>
-</head>
+<link rel="stylesheet" href="/assets/css/ratings17.css"></head>
 <body style="--hero-img:url('assets/images/surya-panchang.webp')"><nav class="nav"><div class="wrap navin"><a class="brand" href="index.html">Parashar Jyotisha</a><div class="navlinks"><a href="panchang.html">Panchang</a><a href="tools.html">All Free Tools</a><a href="index.html#wisdom">Learn</a><a href="index.html#contact" class="cta">Free Guidance</a><button class="pj-theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span class="pj-theme-icon" aria-hidden="true">☾</span><span class="pj-theme-label">Dark</span></button></div></div></nav><main>
 <section class="hero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="panchang.html">Panchang</a> / Abhijit Muhurta Today</div><div class="kicker">Midday Auspicious Window</div><h1>Abhijit Muhurat Today <em>Local start and end time</em></h1><p class="lead">Choose your city and date to check the local Abhijit Muhurta. The midday window depends on sunrise and sunset, so it changes with your location.</p><div class="actions"><a class="btn primary" href="#live">✨ Check Now</a><a class="btn secondary" href="panchang.html">Open Full Panchang</a></div><div class="proof"><span class="pill">City based</span><span class="pill">Date selectable</span><span class="pill">No signup</span><span class="pill">Vedic Panchang</span></div></div></section>
 <section class="section live" id="live"><div class="wrap"><div class="kicker">Live Calculation</div><h2 id="live-title">Check Abhijit Muhurta for your city</h2><p>Choose a city and date. The live card shows the Abhijit window returned by the Panchang engine together with local sunrise, sunset and daily context.</p><div class="livebox"><form id="form" class="form" novalidate><div class="field"><label for="date">Date</label><input id="date" type="date" required></div><div class="field"><label for="city">City</label><input id="city" type="text" value="Delhi" placeholder="e.g. Dehradun, Delhi, Varanasi" autocomplete="address-level2" required></div><button id="submit" class="calc" type="submit">Check Now</button></form><div id="status" class="status" role="status" aria-live="polite">Loading today’s value…</div><div id="result" class="result" aria-live="polite"><div class="placeholder"><strong>Your live result will appear here.</strong><span>Choose a city and date.</span></div></div></div></div></section>
@@ -263,8 +263,8 @@ html[data-theme="light"] .navlinks .cta{
   function render(data,ctx){
     const p=data.panchanga||data.panchang||data.daily_panchanga||data;
     const timings=data.sun_moon||data.timings||data.times||p;
-    const bad=data.inauspicious||data.ashubh||data.caution||p;
-    const good=data.auspicious||data.shubh||data.muhurta||p;
+    const bad=data.inauspicious_periods||data.inauspicious||data.ashubh||data.caution||p;
+    const good=data.auspicious_periods||data.auspicious||data.shubh||data.muhurta||p;
     const loc=locationText(data.location_used||data.location||data.city,ctx.city);
     const apiDate=pickText(data,['date_iso','iso_date','gregorian_date','local_date','date'])||pickText(p,['date_iso','iso_date','gregorian_date','local_date','date'])||ctx.date;
     const shown=/^\d{4}-\d{2}-\d{2}$/.test(apiDate)?apiDate:ctx.date, dateText=displayDate(shown);
@@ -283,7 +283,7 @@ html[data-theme="light"] .navlinks .cta{
     if(PAGE_KEY==='rahu'){main=rahu||'—';sub='Rahu Kaal / Rahu Kalam';metrics=[['Sunrise',sunrise],['Sunset',sunset],['Yamaganda',yama],['Gulika Kaal',gulika]];note='Traditionally used cautiously for fresh beginnings. Routine work and broader practical context should be distinguished from a new undertaking.';}
     if(PAGE_KEY==='abhijit'){main=abhijit||'—';sub='Abhijit Muhurta';metrics=[['Sunrise',sunrise],['Sunset',sunset],['Tithi',text(tithi)],['Nakshatra',text(nak)]];note='A general daily auspicious window is not the same as a full personal Muhurta calculation.';}
     if(PAGE_KEY==='brahma'){main=brahma||'—';sub='Brahma Muhurta';metrics=[['Sunrise',sunrise],['Tithi',text(tithi)],['Nakshatra',text(nak)],['City',loc]];note='Traditionally associated with quiet spiritual practice. Use it in a way that preserves adequate sleep and health.';}
-    $('result').innerHTML=`<div class="focus-result"><div class="focus-head"><small>${esc(loc)} · ${esc(dateText)}</small><h3>${esc(main)}</h3><p>${esc(sub)}</p></div><div class="metric-grid">${metrics.map(x=>metric(x[0],x[1])).join('')}</div><div class="focus-note">${esc(note)} <a href="panchang.html?city=${encodeURIComponent(ctx.city)}&date=${encodeURIComponent(ctx.date)}">View full Panchang →</a></div></div>`;
+    $('result').innerHTML=`<div class="focus-result"><div class="focus-head"><small>${esc(loc)} · ${esc(dateText)}</small><h3 ${main==='—'?'':'data-rate="green" style="padding:10px" title="Favourable"'}>${esc(main)}</h3><p>${esc(sub)}</p></div><div class="metric-grid">${metrics.map(x=>metric(x[0],x[1])).join('')}</div><div class="focus-note">${esc(note)} <a href="panchang.html?city=${encodeURIComponent(ctx.city)}&date=${encodeURIComponent(ctx.date)}">View full Panchang →</a></div></div>`;
     $('live-title').textContent=`${PAGE_SHORT} for ${loc} — ${dateText}`;$('status').textContent=`Live timing loaded for ${loc}.`;$('status').className='status good';
     const q=new URLSearchParams({city:ctx.city,date:ctx.date});history.replaceState(null,'',`${location.pathname}?${q.toString()}`);
   }
