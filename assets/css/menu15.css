@@ -1,0 +1,24 @@
+#nav #navLinks>li>a:not(.m13,.nav-cta-btn,.pj-account-nav),#nav #navLinks>li>.pj-nav-menu-btn{
+ background:linear-gradient(150deg,#fff9eeaa,#fff5dc44)!important;border:1px solid #98612133!important;
+ box-shadow:0 2px 4px #612d1007,inset 0 1px #ffffff55;transition:background .18s,box-shadow .18s;
+ justify-content:center;border-radius:13px!important;min-height:40px!important
+}
+html[data-theme=dark] #nav #navLinks>li>a:not(.m13,.nav-cta-btn,.pj-account-nav),html[data-theme=dark] #nav #navLinks>li>.pj-nav-menu-btn{background:#ffffff09!important;border-color:#e9c98c44!important}
+#nav #navLinks>li>:is(a,button):is(:hover,:focus-visible),#nav #navLinks .pj-nav-menu:focus-within>.pj-nav-menu-btn{box-shadow:0 3px 10px #69271920,inset 0 0 0 1px #cf934c90!important}
+#nav .pj-nav-menu-btn span{color:#af733c}
+#nav .m13::before{display:none}
+#nav .m13-nav{position:relative}
+#nav .m13{cursor:pointer}
+#nav .m13 i{font:normal 13px system-ui}
+#mu15menu{position:fixed;z-index:10010;width:min(312px,94vw);max-height:70vh;overflow:auto;padding:10px;background:#fffbf4;color:#491f1b;border:1px solid #dab98b;border-radius:20px;box-shadow:0 18px 50px #461f1440}
+#mu15menu[hidden]{display:none!important}
+#mu15menu a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font:600 15px/1.4 system-ui;padding:9px;border-radius:13px}
+#mu15menu a:hover,#mu15menu a:focus-visible{background:#f9ead3;outline:1px solid #d9a769}
+#mu15menu svg{width:36px;height:36px;padding:7px;color:#90202c;background:#f7ead4;border-radius:11px;flex-shrink:0}
+#mu15menu a:last-child{border-top:1px solid #e9d4b4;margin-top:5px;justify-content:center;color:#932331;font-size:14px}
+html[data-theme=dark] #mu15menu{background:#231c20;color:#fff3da}
+html[data-theme=dark] #mu15menu a:last-child{color:#ffcf8e}
+html[data-theme=dark] #mu15menu a:is(:hover,:focus-visible){background:#493031}
+@media(max-width:930px){#nav #navLinks>li>a.m13:not(.nav-cta-btn){padding-inline:7px!important}#nav .m13 svg{display:none}}
+@media(max-width:355px){#nav .m13 i{display:none}}
+@media(min-width:1631px) and (max-width:1780px){#nav #navLinks>li:has(.pj-nav-find){display:none!important}}
