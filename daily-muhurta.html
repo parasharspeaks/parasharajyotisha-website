@@ -2,10 +2,10 @@
 <link rel="stylesheet" href="/assets/css/menu15.css?v=16"><style>
 body{margin:auto;max-width:740px;padding:20px 14px;background:#fff8ed;color:#43201d;font:16px/1.55 system-ui}header,form,article{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}a{color:#942131}header a:first-child{font:24px Georgia;text-decoration:none}h1{font:clamp(30px,6vw,46px) Georgia;margin:24px 0 8px}details,main{background:#fffdf9;border:1px solid #e8d4b5;border-radius:18px;padding:14px;margin:18px 0}summary{cursor:pointer;font-weight:bold;color:#942131}.directory16{max-width:100%}label{flex:1;min-width:145px}form{align-items:end}input,button{display:block;width:100%;box-sizing:border-box;font:inherit;border:1px solid #dec299;padding:10px;border-radius:12px;background:white;color:inherit}button{width:auto;background:#942131;color:white;cursor:pointer}article{padding:13px 6px;border-top:1px solid #efdeca;font-variant-numeric:tabular-nums}article span{color:#842234;font-weight:600}small{display:block;width:100%;color:#725344}h2{font-size:19px;color:#835522}p{overflow-wrap:anywhere}
 </style>
-<header><a href="/">Parashar Jyotisha</a><a id="lang"></a></header>
+<link rel="stylesheet" href="/assets/css/ratings17.css"><script src="/assets/js/ratings17.js"></script><header><a href="/">Parashar Jyotisha</a><a id="lang"></a></header>
 <details><summary>All 15 Muhurta tools · सभी मुहूर्त</summary><nav class="directory16"></nav></details>
 <h1></h1><form><label><span>City</span><input id="city" required maxlength="100"></label><label><span>Date</span><input id="date" type="date" required></label><button>Show timings</button></form>
-<p role="status"></p><main hidden></main><a href="/shubh-muhurta.html">Shubha Dates · शुभ तिथियाँ →</a>
+<p role="status"></p><div id="legend17"></div><main hidden></main><a href="/shubh-muhurta.html">Shubha Dates · शुभ तिथियाँ →</a>
 <script src="/assets/js/local-city.js?v=11"></script><script>
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),hi=q.get('lang')==='hi',L=(a,b)=>hi?b:a;
 $('.directory16').innerHTML=L(`<section><strong>Plan an event</strong><a href="/marriage-muhurta.html">Vivah Muhurta</a><a href="/vehicle-purchase-muhurta.html">Vehicle Purchase</a><a href="/property-purchase-muhurta.html">Property Purchase</a><a href="/griha-pravesh-muhurta.html">Griha Pravesh</a><a href="/shubh-muhurta.html">Shubha Dates</a></section><section><strong>Daily timings</strong><a href="/daily-muhurta.html?tool=choghadiya">Choghadiya</a><a href="/daily-muhurta.html?tool=hora">Shubha Hora</a><a href="/abhijit-muhurta.html">Abhijit Muhurta</a><a href="/rahu-kaal.html">Rahu Kala</a><a href="/daily-muhurta.html?tool=do-ghati">Do Ghati Muhurta</a></section><section><strong>Tables & traditions</strong><a href="/daily-muhurta.html?tool=lagna">Lagna Table</a><a href="/daily-muhurta.html?tool=yoga">Auspicious Yoga</a><a href="/daily-muhurta.html?tool=rahita">Panchaka Rahita</a><a href="/daily-muhurta.html?tool=gowri">Gowri Panchangam</a><a href="/daily-muhurta.html?tool=jain">Jain Pachchakkhan</a></section>`,`<section><strong>आयोजन</strong><a href="/marriage-muhurta.html?lang=hi">विवाह मुहूर्त</a><a href="/vehicle-purchase-muhurta.html?lang=hi">वाहन खरीद</a><a href="/property-purchase-muhurta.html?lang=hi">संपत्ति खरीद</a><a href="/griha-pravesh-muhurta.html?lang=hi">गृह प्रवेश</a><a href="/shubh-muhurta.html?lang=hi">शुभ तिथियाँ</a></section><section><strong>दैनिक समय</strong><a href="/daily-muhurta.html?tool=choghadiya&amp;lang=hi">चौघड़िया</a><a href="/daily-muhurta.html?tool=hora&amp;lang=hi">शुभ होरा</a><a href="/abhijit-muhurta.html">अभिजित मुहूर्त</a><a href="/rahu-kaal.html">राहु काल</a><a href="/daily-muhurta.html?tool=do-ghati&amp;lang=hi">दो घटी मुहूर्त</a></section><section><strong>सारणी एवं परंपरा</strong><a href="/daily-muhurta.html?tool=lagna&amp;lang=hi">लग्न सारणी</a><a href="/daily-muhurta.html?tool=yoga&amp;lang=hi">शुभ योग</a><a href="/daily-muhurta.html?tool=rahita&amp;lang=hi">पंचक रहित</a><a href="/daily-muhurta.html?tool=gowri&amp;lang=hi">गौरी पंचांग</a><a href="/daily-muhurta.html?tool=jain&amp;lang=hi">जैन पच्चक्खाण</a></section>`);
@@ -17,7 +17,9 @@ $('h1').textContent=link.textContent;document.title=link.textContent+' | Parasha
 $('#lang').textContent=L('हिन्दी','English');$('#lang').href='?tool='+key+'&lang='+L('hi','en');
 if(hi){$('label span').textContent='शहर';$('label+label span').textContent='तिथि';$('button').textContent='समय देखें';$('header a').href='/hi/'}
 function add(tag,text,parent=box){let el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
-function row(name,time,info){let el=add('article','');add('b',name,el);add('span',time,el);if(info)add('small',info,el)}
+const R=window.ratings17;
+if(!['jain','lagna','hora'].includes(key))R.legend($('#legend17'));
+function row(name,time,info,rate){let el=add('article','');R.mark(el,rate);R.badge(el,rate);add('b',name,el);add('span',time,el);if(info)add('small',info,el)}
 let id=0;
 async function load(){
  const n=++id,c=city.value.trim(),d=day.value;
@@ -40,9 +42,9 @@ async function load(){
  add('p',L('One prahar is a quarter of daylight. Times round up to the next minute. Confirm local observance with your sangh.','एक प्रहर दिन का चौथाई है। समय अगले पूरे मिनट तक बढ़ाया गया है। स्थानीय परंपरा संघ से जाँचें।'));
  for(const [name,ms,rule] of [['Navkarsi',2880000,'48 min'],['Porsi',(set-rise)/4,'1 prahar'],['Sadh Porsi',(set-rise)*3/8,'1½ prahar'],['Purimaddha',(set-rise)/2,'2 prahar'],['Avadh',(set-rise)*3/4,'3 prahar']])row(name,time(Math.ceil((rise+ms)/60000)*60000),'Sunrise + '+rule)
  }else if(key==='yoga'){
- add('h2',b.overall);if(!b.yogas.length)add('p',L('No special yoga found in today’s checks.','आज की जाँच में कोई विशेष योग नहीं मिला।'));
- for(const y of b.yogas)row(y.name,y.nature,y.description)
- }else if(key==='do-ghati')row(link.textContent,range(b.start_time,b.end_time),b.vaara);
+ R.badge(box,R.nature(b.overall));add('h2',b.overall);if(!b.yogas.length)add('p',L('No special yoga found in today’s checks.','आज की जाँच में कोई विशेष योग नहीं मिला।'));
+ for(const y of b.yogas)row(y.name,y.nature,y.description,R.nature(y.nature))
+ }else if(key==='do-ghati')row(link.textContent,range(b.start_time,b.end_time),b.vaara,"green");
  else if(key==='rahita'){
  add('p',L('Rahita means the sum of Tithi (1–30), weekday (Sunday = 1), Nakshatra and Lagna leaves 0, 3, 5 or 7 when divided by 9. Only verified overlaps are listed.','तिथि (1–30), वार (रवि = 1), नक्षत्र और लग्न के योग को 9 से भाग देने पर 0, 3, 5 या 7 शेष हो तो पंचक रहित। केवल उपलब्ध अंतराल दिखाए हैं।'));
  const end=Date.parse(t.sun_moon.sunrise_iso),weekday=new Date(d).getUTCDay()+1;
@@ -51,12 +53,12 @@ async function load(){
  const x=Math.max(rise,...[l,u,v].map(o=>Date.parse(o.start_time))),y=Math.min(end,...[l,u,v].map(o=>Date.parse(o.end_time)));
  if(!(x<y))continue;
  const r=(u.number+v.number+l.rashi_number+3+weekday)%9;
- row(['Rahita','Mrityu','Agni','Rahita','Raja','Rahita','Chora','Rahita','Roga'][r],range(x,y),[l.rashi,u.full_name,v.name].join(' · '))
+ row(['Rahita','Mrityu','Agni','Rahita','Raja','Rahita','Chora','Rahita','Roga'][r],range(x,y),[l.rashi,u.full_name,v.name].join(' · '),[0,3,5,7].includes(r)?'green':'red')
  }
  }else{
  for(const [k,rows] of Object.entries(b))if(Array.isArray(rows)&&/^(day_|night_|lagna_table)/.test(k)){
  add('h2',k==='lagna_table'?link.textContent:k.startsWith('day')?L('Day','दिन'):L('Night','रात्रि'));
- for(const o of rows)row(o.rashi||o.name||o.planet,range(o.start_time,o.end_time),[o.nature,o.good_for].filter(Boolean).join(' · '))
+ for(const o of rows)row(o.rashi||o.name||o.planet,range(o.start_time,o.end_time),[o.nature,o.good_for].filter(Boolean).join(' · '),R.nature(o.nature))
  }}
  if(key!=='yoga'&&!box.querySelector('article'))throw Error();
  if(['lagna','rahita','hora','gowri','choghadiya'].includes(key))add('small',L('(+1) means the next calendar day. Unlisted periods are not assessed.','(+1) अगले दिन का संकेत है। छूटे समय का आकलन नहीं हुआ है।'));
