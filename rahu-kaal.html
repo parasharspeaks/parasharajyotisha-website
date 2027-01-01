@@ -230,7 +230,7 @@ html[data-theme="light"] .navlinks .cta{
 }
 
 </style>
-</head>
+<link rel="stylesheet" href="/assets/css/ratings17.css"></head>
 <body style="--hero-img:url('assets/images/saturn-transit.webp')"><nav class="nav"><div class="wrap navin"><a class="brand" href="index.html">Parashar Jyotisha</a><div class="navlinks"><a href="panchang.html">Panchang</a><a href="tools.html">All Free Tools</a><a href="learn.html">Learn</a><a href="index.html#contact" class="cta">Free Guidance</a><button class="pj-theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span class="pj-theme-icon" aria-hidden="true">☾</span><span class="pj-theme-label">Dark</span></button></div></div></nav><main>
 <section class="hero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="panchang.html">Panchang</a> / Rahu Kaal Today</div><div class="kicker">Daily Caution Window</div><h1>Rahu Kaal Today <em>City-Based Rahu Kalam Time</em></h1><p class="lead">Check the Rahu Kaal period for your selected city and date. Because the calculation depends on local daylight, the clock time changes with location and season.</p><div class="actions"><a class="btn primary" href="#live">⚠️ Check Now</a><a class="btn secondary" href="panchang.html">Open Full Panchang</a></div><div class="proof"><span class="pill">City based</span><span class="pill">Date selectable</span><span class="pill">No signup</span><span class="pill">Vedic Panchang</span></div></div></section>
 <section class="section live" id="live"><div class="wrap"><div class="kicker">Live Calculation</div><h2 id="live-title">Check Rahu Kaal for your city</h2><p>Choose a city and date. The result uses local Panchang timings and shows Rahu Kaal together with sunrise, sunset and other caution windows when available.</p><div class="livebox"><form id="form" class="form" novalidate><div class="field"><label for="date">Date</label><input id="date" type="date" required></div><div class="field"><label for="city">City</label><input id="city" type="text" value="Dehradun" placeholder="e.g. Dehradun, Delhi, Varanasi" autocomplete="address-level2" required></div><button id="submit" class="calc" type="submit">Check Now</button></form><div id="status" class="status" role="status" aria-live="polite">Loading today’s value…</div><div id="result" class="result" aria-live="polite"><div class="placeholder"><strong>Your live result will appear here.</strong><span>Choose a city and date.</span></div></div></div></div></section>
@@ -278,4 +278,7 @@ html[data-theme="light"] .navlinks .cta{
 <link rel="stylesheet" href="/assets/css/mobile-experience.css?v=20261030">
 <script src="/assets/js/mobile-experience.js?v=20261030" defer></script>
 <link rel="stylesheet" href="/assets/css/rahu-kaal.css?v=20261125">
-</body></html>
+<script>
+(()=>{const box=document.getElementById('result');if(!box)return;
+new MutationObserver(()=>{const h=box.querySelector('.focus-head h3');if(h&&h.textContent.trim()!=='—'){h.dataset.rate='red';h.style.padding='10px';h.title='Unfavourable'}}).observe(box,{childList:true})})();
+</script></body></html>
