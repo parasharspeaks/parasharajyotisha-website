@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),hi=q.get('lang')==='hi',L=(en,h)=>hi?h:en,locale=hi?'hi-IN':'en-GB';
 const api='https://vedic-horoscope-api-production.up.railway.app/api/v1/';
 const types={marriage:L('Marriage','विवाह'),vehicle:L('Vehicle purchase','वाहन खरीद'),property:L('Property purchase','भूमि या मकान खरीद'),graha_pravesh:L('Griha Pravesh','गृह प्रवेश')};
-let event=Object.hasOwn(types,q.get('event'))?q.get('event'):'marriage',zone,serial=0,selected,controller,shareUrl;
+let event=Object.hasOwn(types,q.get('event'))?q.get('event'):(document.body.dataset.category||'marriage'),zone,serial=0,selected,controller,shareUrl;
 const months=new Map(),cities=new Map();
 function node(tag,value,parent,cls){
  const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;parent.append(el);return el
@@ -14,7 +14,12 @@ function initial(z){
  const [y,m]=new Intl.DateTimeFormat('sv-SE',{timeZone:z}).format(new Date()).split('-');
  $('year').value=y;$('month').value=Number(m);
 }
+const pages15={marriage:'marriage-muhurta',vehicle:'vehicle-purchase-muhurta',property:'property-purchase-muhurta',graha_pravesh:'griha-pravesh-muhurta'};
 if(hi){
+ $('tips15').textContent='नीचे समय सहेजें और तीन तक चुनकर तुलना करें। समय इसी ब्राउज़र में सहेजे जाते हैं। बुकिंग से पहले पुनः जाँचें।';
+ $('title15').textContent='मुहूर्त साझा करें';
+ $('shareHelp15').textContent='चित्र साझा करें या WhatsApp पर संदेश खोलें। जन्म विवरण शामिल नहीं हैं।';
+ document.querySelectorAll('#related15 a').forEach((a,i)=>{a.href+='?lang=hi';a.textContent=i?Object.values(types)[i-1]:'सभी मुहूर्त'});
  document.documentElement.lang='hi';document.querySelector('h1').textContent='शुभ मुहूर्त कैलेंडर';
  document.querySelectorAll('label span').forEach((s,i)=>s.textContent=['कार्य का शहर','आरंभ का महीना','वर्ष'][i]);
  for(const [id,v] of Object.entries({eyebrow:'स्थानीय पंचांग',intro:'ये संभावित दिन हैं। अनुष्ठान के सटीक समय की अलग से जाँच करें। किसी भी तारीख को चुनकर उसका विवरण देखें।',language:'English',go:'तारीखें खोजें',prev:'← पिछला महीना',next:'अगला महीना →',now:'इस महीने',legend:'गहरा हरा · पसंदीदा तिथि / रेखांकित · अन्य उपयुक्त दिन / सामान्य अंक · चयनित नहीं',ask:'निःशुल्क परामर्श लें ↗',share:'लिंक कॉपी करें',method:'ये संभावित दिन स्थानीय सूर्योदय के समय तिथि, नक्षत्र, वार, योग और करण पर आधारित हैं। सूर्योदय अनुष्ठान का समय नहीं है। लग्न, व्यक्तिगत कुंडली, ग्रह अस्त और क्षेत्रीय नियमों के लिए अपने पुरोहित से अंतिम समय की पुष्टि करें।'}))$(id).textContent=v;
@@ -23,7 +28,14 @@ if(hi){
 for(let i=1;i<=12;i++)$('month').add(new Option(fmt(new Date(Date.UTC(2027,i-1,1)),{month:'long'}),i));
 for(const key in types){
  const b=node('button',types[key],$('events'));b.dataset.event=key;
- b.onclick=()=>{event=key;$('search').requestSubmit()};
+ b.onclick=()=>{
+ if(document.body.dataset.category&&key!==document.body.dataset.category){
+ const args=new URLSearchParams({lang:hi?'hi':'en',period,month:$('month').value,year:$('year').value});
+ if($('city').value.trim())args.set('city',$('city').value.trim());
+ location.assign('/'+pages15[key]+'.html?'+args);return
+ }
+ event=key;$('search').requestSubmit();$('search').scrollIntoView({block:'center'})
+};
 }
 const stars='Ashwini|Bharani|Krittika|Rohini|Mrigashira|Ardra|Punarvasu|Pushya|Ashlesha|Magha|Purva Phalguni|Uttara Phalguni|Hasta|Chitra|Swati|Vishakha|Anuradha|Jyeshtha|Moola|Purva Ashadha|Uttara Ashadha|Shravana|Dhanishtha|Shatabhisha|Purva Bhadrapada|Uttara Bhadrapada|Revati'.split('|');
 const signs='Mesha Vrishabha Mithuna Karka Simha Kanya Tula Vrischika Dhanu Makara Kumbha Meena'.split(' ');
@@ -130,7 +142,8 @@ function details(day,btn,city,focus){
    if(event==='marriage'&&$('strict').checked)node('small',L('✓ Extra checks passed','✓ अतिरिक्त जाँच सफल'),line);
    if(w.local_date!==day.date)node('a',L('Next date Panchang','अगले दिन का पंचांग'),line).href=(hi?'/hi':'')+'/panchang.html?'+new URLSearchParams({city,date:w.local_date});
    if(w.panchak)node('small',L('Panchak','पंचक'),line);
-   if(+$('star1').value>=0||event==='marriage'&&+$('star2').value>=0)node('small','✓ Tara Bala · Chandra Bala',line)
+   if(+$('star1').value>=0||event==='marriage'&&+$('star2').value>=0)node('small','✓ Tara Bala · Chandra Bala',line);
+   window.pjActions?.(line,{event,title:types[event],city,zone,date:w.local_date,start:w.start,end:w.end,lagna:signs[w.lagna],star:stars[w.star],tithi:w.paksha+' '+w.tithi,warn:[...w.cautions,w.panchak?'Panchak':''].filter(Boolean).join(' · ')})
   }
  }
  const list=node('ul','',box);
