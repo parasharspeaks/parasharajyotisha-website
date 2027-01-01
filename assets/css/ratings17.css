@@ -12,3 +12,6 @@ body .grid button[data-rate]:is(:hover,:focus-visible,[aria-current]){outline:2p
 body .grid button.best[data-rate=green]{background:#12643c!important;color:white!important}
 body #slots>div[data-rate]{border-inline-start:5px solid var(--edge17)}
 body #slots>div[data-rate] :is(small,strong,span){color:inherit}
+
+/* Compact page proportions */
+html body h1{font-size:clamp(1.75rem,3.2vw,2.5rem)!important;line-height:1.17!important;letter-spacing:-.015em}
