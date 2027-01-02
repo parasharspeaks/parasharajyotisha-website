@@ -62,7 +62,8 @@ function show(d,id){
  add(s,'p',L('Reflect on the symbol · '+sym[2],'प्रतीक पर चिंतन · '+sym[3]));
  const video=link(v?L('▶ Watch your Nakshatra lesson','▶ अपने नक्षत्र का वीडियो देखें'):L('▶ Explore the YouTube channel','▶ YouTube चैनल देखें'),v?'https://www.youtube.com/watch?v='+v:'https://www.youtube.com/@silenceofdark29');
  video.id='video';video.target='_blank';video.rel='noopener';
- link(L('Read the '+n+' guide','नक्षत्र परिचय (English)'),'/nakshatra/'+k+'.html');
+ const hindiLesson=hi&&i>=8&&i<=10;
+ link(hindiLesson?'हिन्दी में कथा और चरण पढ़ें':L('Read the '+n+' guide','नक्षत्र परिचय (English)'),(hindiLesson?'/hi':'')+'/nakshatra/'+k+'.html');
  $('status').textContent=L('Check the matched birthplace','जन्मस्थान जाँचें')+' · '+d.birth_info.city+' · '+d.birth_info.timezone;
  draw(title,sub,L('Ruler · ','स्वामी · ')+lord,L(sym[0],sym[1]),i);
  $('wa').href='https://wa.me/?text='+encodeURIComponent(title+' · '+sub+'\n'+L('Find your birth star','अपना नक्षत्र जानें')+' → '+location.origin+location.pathname);

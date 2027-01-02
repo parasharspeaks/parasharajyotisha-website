@@ -1,0 +1,17 @@
+main,header{max-width:740px}
+html:lang(hi) body{line-height:1.78;font-size:1.08rem}
+html:lang(hi) body :is(h1,h2){line-height:1.45!important}
+.band{position:relative;overflow:hidden;background:radial-gradient(circle at 93% 15%,#ae5e31,transparent 36%),linear-gradient(110deg,#331b32,#81263b)}
+body main .band{padding:18px 20px}
+.band strong{font:1.36rem/1.6 Georgia,serif}
+.movie{display:table;background:#fff4dc;color:#6d192b;border-radius:9px;text-decoration:none;font-weight:700;padding:10px 15px;margin-top:12px;font-size:.94rem}
+.movie:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;font-size:.94rem}
+nav a{padding:6px 0}
+cite{font-size:.92rem;color:#715138}
+body blockquote{font:inherit;background:#f7ebd8}
+section{border-block:1px solid #d8bc92;text-align:center;padding-bottom:6px}
+section b{font-size:1.55rem;color:#832e1d}
+section p{font-size:.93rem}
+footer{gap:4px;text-align:center}
+@media(max-width:540px){td,th{white-space:normal;padding:7px 4px;font-size:.85rem}footer,header{font-size:.86rem}body main .band{padding:14px}}
