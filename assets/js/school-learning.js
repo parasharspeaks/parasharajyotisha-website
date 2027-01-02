@@ -7,6 +7,8 @@ const status=document.getElementById('school-status');
 if(!player)return;
 function select(id,name,announce){
  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+ const lesson=document.querySelector('.school-lesson[data-video="'+id+'"]'),guide=document.getElementById('guide26');
+ if(lesson&&guide){guide.href=lesson.dataset.guide;guide.textContent='Read the '+lesson.dataset.title+' guide →'}
  title.textContent=name;external.href='https://www.youtube.com/watch?v='+id;
  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Play '+name);
  const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';img.alt='';img.width=480;img.height=360;

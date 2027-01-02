@@ -474,7 +474,7 @@ body::after {
   z-index:-2;
   background:
     linear-gradient(90deg, rgba(10,10,15,.90) 0%, rgba(10,10,15,.66) 43%, rgba(10,10,15,.25) 100%),
-    url('assets/images/garuda-elephant.png') center 36%/cover no-repeat;
+    url('assets/images/garuda-elephant.webp') center 36%/cover no-repeat;
   opacity:.95;
   transform:scale(1.02);
   filter:saturate(1.12) contrast(1.06) brightness(1.08);
@@ -1176,7 +1176,7 @@ body::after {
       rgba(10,10,15,.78) 48%,
       rgba(10,10,15,.36) 68%,
       rgba(10,10,15,.14) 100%),
-    url('assets/images/garuda-elephant.png') right center / contain no-repeat,
+    url('assets/images/garuda-elephant.webp') right center / contain no-repeat,
     linear-gradient(180deg,#0b0b11,#12121a);
 }
 #panchang.panchang-section::after{
@@ -1235,7 +1235,7 @@ body::after {
     background:
       linear-gradient(180deg, rgba(10,10,15,.72) 0%, rgba(10,10,15,.88) 44%, rgba(10,10,15,.97) 100%),
       linear-gradient(90deg, rgba(10,10,15,.68), rgba(10,10,15,.20)),
-      url('assets/images/garuda-elephant.png') right -55px top 18px / auto 54% no-repeat,
+      url('assets/images/garuda-elephant.webp') right -55px top 18px / auto 54% no-repeat,
       #0b0b11;
   }
   #panchang.panchang-section::after{
@@ -2983,7 +2983,7 @@ html[data-theme="light"] .pj-verify-copy{
 html[data-theme=dark] #home #watch24{background:#361e24;color:#fff3de;border-color:#92544b}
 html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 @media(max-width:740px){#home #watch24{width:100%;gap:8px;padding:8px 10px}#home #watch24 b{font-size:14px}#home #watch24 small{font-size:12px}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/css/lessons26.css"><script defer src="/assets/js/lessons26.js"></script></head>
 <body data-home-refresh="true">
 <div class="cosmos-bg"></div>
 <!-- ════════ NAV ════════ -->
@@ -3169,11 +3169,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
  </div></section>
 <!-- ════════ PHILOSOPHY STRIP ════════ -->
 <div class="philosophy">
-<p class="philosophy-quote">
-    "The universe speaks to you in every moment of your life.
-    <span>Vedic Astrology</span> is learning to listen."
-  </p>
-<div class="philosophy-attr">— Ancient Vedic Wisdom</div>
+<p class="philosophy-quote" lang="sa">योगः कर्मसु कौशलम्</p><div class="philosophy-attr">Yoga is skill in action. — Bhagavad Gita 2.50</div>
 </div>
 <!-- ════════ FREE TOOLS ════════ -->
 <section class="container" id="upcoming-events" aria-labelledby="upcoming-heading">
@@ -3185,7 +3181,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 <p id="upcoming-count" role="status">Waiting for your selected day…</p><div id="upcoming-list" class="upcoming-list"></div><button id="upcoming-more" type="button" hidden>Show more events</button><p id="upcoming-download" role="status"></p>
 <details class="upcoming-notes"><summary>How to use these dates</summary><p>Lunar cards show calculated Ekadashi, Trayodashi, Purnima and Amavasya tithi intervals. They do not confirm a named festival, a fasting date or a Parana time. Those require separate local observance rules. Planetary cards show Lahiri sidereal sign-entry times; they are not personal predictions.</p><p>Times use the selected city’s timezone. “Day +” is counted from your selected date. Calendar files store the actual instant; your calendar app displays it in its own timezone. A planetary ingress is saved as a one-minute marker. The list loads as you reach this section and reuses results during this visit.</p></details>
 <noscript><p>Enable JavaScript to load events.</p></noscript></section>
-<section class="section" id="home-planets"><div class="container home-sky"><div><span class="label">Your selected day</span><h2 class="heading">Sky at Sunrise</h2><p>Chart for the selected city and date, calculated at local sunrise. Open the full tool to choose another time.</p><div class="home-actions"><button type="button" data-home-chart="north" aria-pressed="true">North Indian</button><button type="button" data-home-chart="south" aria-pressed="false">South Indian</button><button type="button" id="home-sky-refresh">Refresh</button></div><p id="home-sky-status" role="status">Choose a city and date in the panel above.</p><p id="home-sky-moment"></p><p class="home-note">Lahiri · Sign numbers 1–12 · R = retrograde. Sunrise chart for the selected place and date; this is not your birth chart.</p><a class="btn btn-outline" href="/planets-today.html">Explore date, time & all planets</a></div><div id="home-sky-chart" aria-live="polite"></div></div></section><section class="home-guidance container" id="home-guidance"><div><span class="label">Personal guidance</span><h2>A question about your own chart?</h2><p>Request a free consultation. Email verification is required; replies are subject to availability.</p></div><div class="home-actions"><a class="btn btn-ember" href="#contact">Ask for Free Consultation</a><a class="btn btn-outline" href="/track-consultation.html">Track my consultation</a></div></section><section class="section" id="home-lessons"><div class="container"><span class="label">School of Parashara Astrology</span><h2 class="heading">Learn with each visit</h2><p>Explore Nakshatras through guided video lessons and our written Jyotisha library.</p><div class="home-lessons-grid"><a class="home-lesson" href="https://www.youtube.com/watch?v=pwjTdotP2z0" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/pwjTdotP2z0/hqdefault.jpg" alt="Ashwini Nakshatra · Episode 1"/><div><h3>Ashwini Nakshatra · Episode 1</h3><span>Watch on YouTube (new tab)</span></div></a><a class="home-lesson" href="https://www.youtube.com/watch?v=bFHXFuQvn-M" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/bFHXFuQvn-M/hqdefault.jpg" alt="Bharani Nakshatra · Episode 2"/><div><h3>Bharani Nakshatra · Episode 2</h3><span>Watch on YouTube (new tab)</span></div></a></div><a class="btn btn-outline" href="/learn.html">Browse lessons & written guides</a></div></section><section class="section" id="tools">
+<section class="section" id="home-planets"><div class="container home-sky"><div><span class="label">Your selected day</span><h2 class="heading">Sky at Sunrise</h2><p>Chart for the selected city and date, calculated at local sunrise. Open the full tool to choose another time.</p><div class="home-actions"><button type="button" data-home-chart="north" aria-pressed="true">North Indian</button><button type="button" data-home-chart="south" aria-pressed="false">South Indian</button><button type="button" id="home-sky-refresh">Refresh</button></div><p id="home-sky-status" role="status">Choose a city and date in the panel above.</p><p id="home-sky-moment"></p><p class="home-note">Lahiri · Sign numbers 1–12 · R = retrograde. Sunrise chart for the selected place and date; this is not your birth chart.</p><a class="btn btn-outline" href="/planets-today.html">Explore date, time & all planets</a></div><div id="home-sky-chart" aria-live="polite"></div></div></section><section class="home-guidance container" id="home-guidance"><div><span class="label">Personal guidance</span><h2>A question about your own chart?</h2><p>Request a free consultation. Email verification is required; replies are subject to availability.</p></div><div class="home-actions"><a class="btn btn-ember" href="#contact">Ask for Free Consultation</a><a class="btn btn-outline" href="/track-consultation.html">Track my consultation</a></div></section><section class="section" id="home-lessons"><div class="container"><span class="label">School of Parashara Astrology</span><h2 class="heading">Learn with each visit</h2><p>Explore Nakshatras through guided video lessons and our written Jyotisha library.</p><div class="home-lessons-grid"><a class="home-lesson" href="https://www.youtube.com/watch?v=kP7q6_pEDw4" target="_blank" rel="noopener"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/kP7q6_pEDw4/hqdefault.jpg" alt=""><div><h3>Magha Nakshatra</h3><span>Watch in Hindi ↗</span></div></a><a class="home-lesson" href="https://www.youtube.com/watch?v=vQGvTJM1544" target="_blank" rel="noopener"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/vQGvTJM1544/hqdefault.jpg" alt=""><div><h3>Ashlesha Nakshatra</h3><span>Watch in Hindi ↗</span></div></a><a class="home-lesson" href="https://www.youtube.com/watch?v=LDZnTviJC6A" target="_blank" rel="noopener"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/LDZnTviJC6A/hqdefault.jpg" alt=""><div><h3>Purva Phalguni Nakshatra</h3><span>Watch in Hindi ↗</span></div></a></div><div class="latest26"><strong>Latest from the channel</strong><div id="feed26"></div><a href="https://www.youtube.com/@silenceofdark29/videos" target="_blank" rel="noopener">See all videos on YouTube ↗</a></div><a class="btn btn-outline" href="/learn.html">Browse lessons & written guides</a></div></section><section class="section" id="tools">
 <div class="container">
 <div class="section-intro center reveal">
 <span class="label">Explore More Tools</span>
@@ -3366,7 +3362,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
           The approach is to use Jyotisha as a tool for self-understanding, right timing, spiritual discipline and wiser decision-making, not as a source of fear or blind prediction.
         </p>
 <p>
-          Through the Vedic Panchanga and Joytisha apps, Parashar Jyotisha brings classical Panchanga, Kundli, Dasha, Gochar, Matching and Numerology tools into a clean digital experience.
+          Through the Vedic Panchanga and Jyotisha apps, Parashar Jyotisha brings classical Panchanga, Kundli, Dasha, Gochar, Matching and Numerology tools into a clean digital experience.
         </p>
 <div class="about-tags">
 <span class="about-tag">Vedic Astrology</span>
@@ -3447,7 +3443,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 <div class="cm-icon app">📱</div>
 <div>
 <div class="cm-title">Vedic Panchanga App</div>
-<div class="cm-value">Free Vedic Panchanga · Coming to Play Store</div>
+<div class="cm-value"><a href="/vedic-panchanga.html">Vedic Panchanga · Android app &amp; support</a></div>
 </div>
 </div>
 <div class="cm-card">
@@ -4006,7 +4002,7 @@ enableNativePickers();
 <div class="legal-footer-inner">
 <div class="legal-brand">
 <strong>Parashar Jyotisha</strong>
-<span>Vedic Panchanga and Joytisha • Guidance by M. Sharma</span>
+<span>Vedic Panchanga and Jyotisha • Guidance by M. Sharma</span>
 </div>
 <nav aria-label="Legal links" class="legal-links">
 <a href="about-us.html">About Us</a>

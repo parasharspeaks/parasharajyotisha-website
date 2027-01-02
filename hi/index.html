@@ -474,7 +474,7 @@ body::after {
   z-index:-2;
   background:
     linear-gradient(90deg, rgba(10,10,15,.90) 0%, rgba(10,10,15,.66) 43%, rgba(10,10,15,.25) 100%),
-    url('../assets/images/garuda-elephant.png') center 36%/cover no-repeat;
+    url('../assets/images/garuda-elephant.webp') center 36%/cover no-repeat;
   opacity:.95;
   transform:scale(1.02);
   filter:saturate(1.12) contrast(1.06) brightness(1.08);
@@ -1175,7 +1175,7 @@ body::after {
       rgba(10,10,15,.78) 48%,
       rgba(10,10,15,.36) 68%,
       rgba(10,10,15,.14) 100%),
-    url('../assets/images/garuda-elephant.png') right center / contain no-repeat,
+    url('../assets/images/garuda-elephant.webp') right center / contain no-repeat,
     linear-gradient(180deg,#0b0b11,#12121a);
 }
 #panchang.panchang-section::after{
@@ -1234,7 +1234,7 @@ body::after {
     background:
       linear-gradient(180deg, rgba(10,10,15,.72) 0%, rgba(10,10,15,.88) 44%, rgba(10,10,15,.97) 100%),
       linear-gradient(90deg, rgba(10,10,15,.68), rgba(10,10,15,.20)),
-      url('../assets/images/garuda-elephant.png') right -55px top 18px / auto 54% no-repeat,
+      url('../assets/images/garuda-elephant.webp') right -55px top 18px / auto 54% no-repeat,
       #0b0b11;
   }
   #panchang.panchang-section::after{
@@ -2967,7 +2967,7 @@ html[data-theme="light"] .pj-verify-copy{
 html[data-theme=dark] #home #watch24{background:#361e24;color:#fff3de;border-color:#92544b}
 html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 @media(max-width:740px){#home #watch24{width:100%;gap:8px;padding:8px 10px}#home #watch24 b{font-size:14px}#home #watch24 small{font-size:12px}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/css/lessons26.css"><script defer src="/assets/js/lessons26.js"></script></head>
 <body data-home-refresh="true">
 <div class="cosmos-bg"></div>
 <!-- ════════ NAV ════════ -->
@@ -3139,8 +3139,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
  </div></section>
 <!-- ════════ PHILOSOPHY STRIP ════════ -->
 <div class="philosophy">
-<p class="philosophy-quote"> “ब्रह्मांड जीवन के हर क्षण आपसे संवाद करता है। <span>वैदिक ज्योतिष</span> उसे सुनना सीखने की कला है।” </p>
-<div class="philosophy-attr">— प्राचीन वैदिक ज्ञान</div>
+<p class="philosophy-quote" lang="sa">योगः कर्मसु कौशलम्</p><div class="philosophy-attr">योग कर्म में कुशलता है। — श्रीमद्भगवद्गीता २.५०</div>
 </div>
 <!-- ════════ FREE TOOLS ════════ -->
 <section class="container" id="upcoming-events" aria-labelledby="upcoming-heading">
@@ -3152,7 +3151,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 <p id="upcoming-count" role="status">चयनित दिन की प्रतीक्षा…</p><div id="upcoming-list" class="upcoming-list"></div><button id="upcoming-more" type="button" hidden>और घटनाएँ देखें</button><p id="upcoming-download" role="status"></p>
 <details class="upcoming-notes"><summary>इन तारीखों का उपयोग कैसे करें</summary><p>चंद्र कार्ड गणना की गई एकादशी, त्रयोदशी, पूर्णिमा और अमावस्या की अवधि दिखाते हैं। ये किसी नामित त्योहार, व्रत की तारीख या पारण समय की पुष्टि नहीं करते; उनके लिए अलग स्थानीय नियम आवश्यक हैं। ग्रह कार्ड लाहिड़ी निरयन राशि प्रवेश का समय दिखाते हैं, व्यक्तिगत भविष्यवाणी नहीं।</p><p>समय चयनित शहर के समय क्षेत्र में है। दिनों की गिनती चयनित तारीख से है। कैलेंडर फ़ाइल वास्तविक समय सहेजती है; आपका कैलेंडर ऐप उसे अपने समय क्षेत्र में दिखाएगा। ग्रह प्रवेश एक मिनट के संकेत के रूप में सहेजा जाता है। यह सूची इस भाग पर आने पर लोड होती है।</p></details>
 <noscript><p>घटनाएँ देखने के लिए JavaScript चालू करें।</p></noscript></section>
-<section class="section" id="home-planets"><div class="container home-sky"><div><span class="label">आपका चुना हुआ दिन</span><h2 class="heading">सूर्योदय की ग्रह कुंडली</h2><p>ऊपर चुने गए शहर और तारीख के स्थानीय सूर्योदय की कुंडली। अलग समय चुनने के लिए पूरा टूल खोलें।</p><div class="home-actions"><button type="button" data-home-chart="north" aria-pressed="true">उत्तर भारतीय</button><button type="button" data-home-chart="south" aria-pressed="false">दक्षिण भारतीय</button><button type="button" id="home-sky-refresh">फिर देखें</button></div><p id="home-sky-status" role="status">ऊपर शहर और तारीख चुनें।</p><p id="home-sky-moment"></p><p class="home-note">लाहिड़ी · राशि अंक 1–12 · व = वक्री। यह चुने गए स्थान और दिन के सूर्योदय की कुंडली है, आपकी जन्म कुंडली नहीं।</p><a class="btn btn-outline" href="/planets-today.html">तिथि, समय और सभी ग्रह देखें (English)</a></div><div id="home-sky-chart" aria-live="polite"></div></div></section><section class="home-guidance container" id="home-guidance"><div><span class="label">व्यक्तिगत मार्गदर्शन</span><h2>अपनी कुंडली के बारे में कोई प्रश्न?</h2><p>निःशुल्क परामर्श का अनुरोध करें। ईमेल सत्यापन आवश्यक है; उत्तर उपलब्धता के अनुसार दिए जाते हैं।</p></div><div class="home-actions"><a class="btn btn-ember" href="#contact">निःशुल्क परामर्श लें</a><a class="btn btn-outline" href="/track-consultation.html">परामर्श की स्थिति</a></div></section><section class="section" id="home-lessons"><div class="container"><span class="label">School of Parashara Astrology</span><h2 class="heading">हर बार कुछ नया सीखें</h2><p>वीडियो पाठ और ज्योतिष लेखों से नक्षत्रों को समझें।</p><div class="home-lessons-grid"><a class="home-lesson" href="https://www.youtube.com/watch?v=pwjTdotP2z0" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/pwjTdotP2z0/hqdefault.jpg" alt="अश्विनी नक्षत्र · पाठ 1"/><div><h3>अश्विनी नक्षत्र · पाठ 1</h3><span>YouTube पर देखें (नया टैब)</span></div></a><a class="home-lesson" href="https://www.youtube.com/watch?v=bFHXFuQvn-M" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/bFHXFuQvn-M/hqdefault.jpg" alt="भरणी नक्षत्र · पाठ 2"/><div><h3>भरणी नक्षत्र · पाठ 2</h3><span>YouTube पर देखें (नया टैब)</span></div></a></div><a class="btn btn-outline" href="/learn.html">सभी पाठ और लेख देखें</a></div></section><section class="section" id="tools">
+<section class="section" id="home-planets"><div class="container home-sky"><div><span class="label">आपका चुना हुआ दिन</span><h2 class="heading">सूर्योदय की ग्रह कुंडली</h2><p>ऊपर चुने गए शहर और तारीख के स्थानीय सूर्योदय की कुंडली। अलग समय चुनने के लिए पूरा टूल खोलें।</p><div class="home-actions"><button type="button" data-home-chart="north" aria-pressed="true">उत्तर भारतीय</button><button type="button" data-home-chart="south" aria-pressed="false">दक्षिण भारतीय</button><button type="button" id="home-sky-refresh">फिर देखें</button></div><p id="home-sky-status" role="status">ऊपर शहर और तारीख चुनें।</p><p id="home-sky-moment"></p><p class="home-note">लाहिड़ी · राशि अंक 1–12 · व = वक्री। यह चुने गए स्थान और दिन के सूर्योदय की कुंडली है, आपकी जन्म कुंडली नहीं।</p><a class="btn btn-outline" href="/planets-today.html">तिथि, समय और सभी ग्रह देखें (English)</a></div><div id="home-sky-chart" aria-live="polite"></div></div></section><section class="home-guidance container" id="home-guidance"><div><span class="label">व्यक्तिगत मार्गदर्शन</span><h2>अपनी कुंडली के बारे में कोई प्रश्न?</h2><p>निःशुल्क परामर्श का अनुरोध करें। ईमेल सत्यापन आवश्यक है; उत्तर उपलब्धता के अनुसार दिए जाते हैं।</p></div><div class="home-actions"><a class="btn btn-ember" href="#contact">निःशुल्क परामर्श लें</a><a class="btn btn-outline" href="/track-consultation.html">परामर्श की स्थिति</a></div></section><section class="section" id="home-lessons"><div class="container"><span class="label">School of Parashara Astrology</span><h2 class="heading">हर बार कुछ नया सीखें</h2><p>वीडियो पाठ और ज्योतिष लेखों से नक्षत्रों को समझें।</p><div class="home-lessons-grid"><a class="home-lesson" href="https://www.youtube.com/watch?v=kP7q6_pEDw4" target="_blank" rel="noopener"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/kP7q6_pEDw4/hqdefault.jpg" alt=""><div><h3>मघा नक्षत्र</h3><span>हिन्दी में देखें ↗</span></div></a><a class="home-lesson" href="https://www.youtube.com/watch?v=vQGvTJM1544" target="_blank" rel="noopener"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/vQGvTJM1544/hqdefault.jpg" alt=""><div><h3>आश्लेषा नक्षत्र</h3><span>हिन्दी में देखें ↗</span></div></a><a class="home-lesson" href="https://www.youtube.com/watch?v=LDZnTviJC6A" target="_blank" rel="noopener"><img loading="lazy" width="480" height="270" src="https://i.ytimg.com/vi/LDZnTviJC6A/hqdefault.jpg" alt=""><div><h3>पूर्व फाल्गुनी नक्षत्र</h3><span>हिन्दी में देखें ↗</span></div></a></div><div class="latest26"><strong>चैनल के नए वीडियो</strong><div id="feed26"></div><a href="https://www.youtube.com/@silenceofdark29/videos" target="_blank" rel="noopener">सभी वीडियो देखें ↗</a></div><a class="btn btn-outline" href="/learn.html">सभी पाठ और लेख देखें</a></div></section><section class="section" id="tools">
 <div class="container">
 <div class="section-intro center reveal">
 <span class="label">और टूल देखें</span>
@@ -3305,7 +3304,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 </h2>
 <p> Parashar Jyotisha का मार्गदर्शन M. Sharma करते हैं, जहाँ व्यावहारिक वैदिक ज्योतिष, पंचांग ज्ञान और आधुनिक साधकों के लिए आध्यात्मिक मार्गदर्शन पर ध्यान है। </p>
 <p> यहाँ ज्योतिष का उपयोग भय या अंधी भविष्यवाणी के स्रोत के रूप में नहीं, बल्कि आत्म-समझ, उचित समय, आध्यात्मिक अनुशासन और विवेकपूर्ण निर्णय के साधन के रूप में किया जाता है। </p>
-<p> Vedic Panchanga और Joytisha ऐप के माध्यम से Parashar Jyotisha पारंपरिक पंचांग, कुंडली, दशा, गोचर, मिलान और अंक ज्योतिष टूल को साफ़ डिजिटल अनुभव में प्रस्तुत करता है। </p>
+<p> Vedic Panchanga और Jyotisha ऐप के माध्यम से Parashar Jyotisha पारंपरिक पंचांग, कुंडली, दशा, गोचर, मिलान और अंक ज्योतिष टूल को साफ़ डिजिटल अनुभव में प्रस्तुत करता है। </p>
 <div class="about-tags">
 <span class="about-tag">वैदिक ज्योतिष</span>
 <span class="about-tag">पंचांग विशेषज्ञता</span>
@@ -3382,7 +3381,7 @@ html[data-theme=dark] #home #watch24 small{color:#f1cbac}
 <div class="cm-icon app">📱</div>
 <div>
 <div class="cm-title">Vedic Panchanga ऐप</div>
-<div class="cm-value">फ्री Vedic Panchanga · शीघ्र Play Store पर</div>
+<div class="cm-value"><a href="/vedic-panchanga.html">Vedic Panchanga · Android ऐप और सहायता</a></div>
 </div>
 </div>
 <div class="cm-card">
@@ -3939,7 +3938,7 @@ enableNativePickers();
 <div class="legal-footer-inner">
 <div class="legal-brand">
 <strong>Parashar Jyotisha</strong>
-<span>Vedic Panchanga और Joytisha • M. Sharma द्वारा मार्गदर्शन</span>
+<span>Vedic Panchanga और Jyotisha • M. Sharma द्वारा मार्गदर्शन</span>
 </div>
 <nav aria-label="Legal links" class="legal-links">
 <a href="../about-us.html">हमारे बारे में</a>

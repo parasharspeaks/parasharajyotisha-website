@@ -1,0 +1,13 @@
+body .wa-float{bottom:82px!important}
+#home-lessons .home-lessons-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+#home-lessons .home-lesson{grid-template-columns:1fr}
+#home-lessons .home-lesson div{padding:13px}
+.list26{max-height:430px;overflow-y:auto;scrollbar-width:thin}
+.list26 a:focus-visible{outline:2px solid #be7526;outline-offset:-2px}
+.latest26{padding:15px 18px;margin:16px 0;border:1px solid #bc875969;border-radius:15px;background:#c4802810}
+.latest26 a,#guide26{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#902032}
+html[data-theme=dark] :is(.latest26 a,#guide26){color:#ffcc94}
+#feed26{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+#feed26 a{font-size:15px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
+#feed26 a:hover{text-decoration:underline}
+@media(max-width:760px){#home-lessons .home-lessons-grid,#feed26{grid-template-columns:1fr}#home-lessons .home-lesson{grid-template-columns:36% 1fr}.list26{max-height:340px}}
