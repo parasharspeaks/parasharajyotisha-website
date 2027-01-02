@@ -2955,7 +2955,19 @@ html[data-theme="light"] .pj-verify-copy{
 .pj7 button:disabled{opacity:.55}
 #quick-note{overflow-wrap:anywhere}
 @media(max-width:600px){.pj7 label{width:100%}.pj7 select{margin-left:.3rem}.pj7 button{flex:auto;min-height:42px}}
-</style><link rel="stylesheet" href="/assets/css/navigation13.css"><link rel="stylesheet" href="/assets/css/menu15.css?v=16"></head>
+</style><link rel="stylesheet" href="/assets/css/navigation13.css"><link rel="stylesheet" href="/assets/css/menu15.css?v=16"><style>
+#home .welcome24{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}
+#home .welcome24 .hero-title{margin:0!important}
+#home #watch24{display:inline-flex;align-items:center;gap:11px;padding:9px 14px;background:linear-gradient(115deg,#fffaf3,#fff0dd);color:#771a23;border:1px solid #d9ac84;border-radius:15px;text-decoration:none;text-align:left;max-width:100%;box-sizing:border-box;box-shadow:0 3px 9px #80201310}
+#watch24 svg{flex:none}
+#home #watch24 b{display:block;font:700 15px/1.35 system-ui;color:inherit}
+#home #watch24 small{display:block;color:#684533;font:500 13px/1.45 system-ui;letter-spacing:0;text-transform:none}
+#watch24 span:last-child{margin-left:auto;font-size:19px}
+#home #watch24:is(:hover,:focus-visible){outline:2px solid #c13931;outline-offset:2px}
+html[data-theme=dark] #home #watch24{background:#361e24;color:#fff3de;border-color:#92544b}
+html[data-theme=dark] #home #watch24 small{color:#f1cbac}
+@media(max-width:740px){#home #watch24{width:100%;gap:8px;padding:8px 10px}#home #watch24 b{font-size:14px}#home #watch24 small{font-size:12px}}
+</style></head>
 <body data-home-refresh="true">
 <div class="cosmos-bg"></div>
 <!-- ════════ NAV ════════ -->
@@ -3048,7 +3060,7 @@ html[data-theme="light"] .pj-verify-copy{
 </div>
 <nav aria-label="मोबाइल नेविगेशन" class="pjm2-nav"><a class="pjm2-row m13" href="/shubh-muhurta.html?lang=hi"><span>शुभ मुहूर्त</span><b>→</b></a><a class="pjm2-row" href="/astro-weather.html"><span>एस्ट्रो वेदर</span><b>→</b></a><a class="pjm2-row" href="/calendar-2027/"><span>पंचांग 2027</span><b>→</b></a><a class="pjm2-row" href="/nakshatras-27-guide.html"><span>27 नक्षत्र</span><b>→</b></a><a class="pjm2-row" href="/panchang-widget.html"><span>मंदिर विजेट</span><b>→</b></a>
 <a class="pjm2-row pjm2-primary" href="panchang.html"><span>आज का पंचांग</span><b>→</b></a>
-<a class="pjm2-row" href="../learn.html"><span>ज्योतिष सीखें</span><b>→</b></a>
+<a class="pjm2-row" href="../learn.html"><span>ज्योतिष सीखें</span><b>→</b></a><a class="pjm2-row" href="https://www.youtube.com/@silenceofdark29" target="_blank" rel="noopener"><span>YouTube पर वैदिक ज्योतिष सीखें</span><b>↗</b></a>
 <a class="pjm2-row" href="../my-kundli.html"><span>&#128100; मेरी कुंडली · साइन इन / खाता बनाएं</span><b>→</b></a>
 <details class="pjm2-group">
 <summary><span>कैलकुलेटर</span><b>＋</b></summary>
@@ -3095,7 +3107,7 @@ html[data-theme="light"] .pj-verify-copy{
 <div class="hero-glow"></div>
 <div class="hero-art"><picture><source media="(max-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="/><img alt="Lord Ganesha - auspicious beginning" decoding="async" fetchpriority="high" loading="eager" src="../assets/images/ganesha-dark.jpg"/></picture></div>
 <div class="hero-content">
-<h1 class="hero-title">आज का <em>पंचांग</em></h1>
+<div class="welcome24"><h1 class="hero-title">आज का <em>पंचांग</em></h1><a id="watch24" href="https://www.youtube.com/@silenceofdark29" target="_blank" rel="noopener"><svg width="33" height="24" viewBox="0 0 33 24" aria-hidden="true"><rect x="0" y="1" width="33" height="22" rx="6" fill="#e31519"/><path d="M13 6.7v10.6l9-5.3z" fill="white"/></svg><span><b>YouTube पर वैदिक ज्योतिष सीखें</b><small>School of Parashara Astrology</small></span><span aria-hidden="true">↗</span></a></div>
 <div class="pj6-location"><span id="pj6-place">स्थानीय समय लोड हो रहा है…</span> <a href="#panchang">शहर या तारीख बदलें</a></div>
 <div class="pj7"><label>शहर चुनें <select id="quick-city"><option value="">अन्य शहर</option><option>Dehradun</option><option>Haridwar</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Varanasi</option><option>London</option><option>Toronto</option><option>New York</option><option>Dubai</option><option>Sydney</option></select></label>
 <button type="button" id="quick-today">आज</button><button type="button" id="quick-next">कल</button>
@@ -3331,7 +3343,7 @@ html[data-theme="light"] .pj-verify-copy{
 <h2 class="heading">जानें <em>वैदिक विद्याएँ</em></h2>
 <p class="section-desc">लाइव दैनिक पंचांग से आगे बढ़कर कैलकुलेटर से जुड़े व्यवस्थित मार्गदर्शकों द्वारा गहरे ज्योतिष सिद्धांत समझें।</p>
 </div>
-<div class="blog-grid"><a class="blog-card reveal" href="rahu-kaal.html"><div class="blog-thumb">🌙<span class="blog-tag">पंचांग</span></div><div class="blog-body"><h3 class="blog-title">आज का राहु काल — शहर के अनुसार</h3><p class="blog-excerpt">स्थानीय सूर्योदय-सूर्यास्त से राहु काल क्यों बदलता है और इसका उपयोग कैसे करें।</p><div class="blog-meta">हिंदी गाइड · शहर-आधारित</div></div></a><a class="blog-card reveal" href="kundli-matching.html"><div class="blog-thumb">💑<span class="blog-tag">मिलान</span></div><div class="blog-body"><h3 class="blog-title">कुंडली मिलान — Quick और Full</h3><p class="blog-excerpt">36 गुण, जन्म विवरण और पूरे चार्ट की सीमाएँ हिंदी में समझें।</p><div class="blog-meta">हिंदी गाइड · M. Sharma</div></div></a><a class="blog-card reveal" href="sade-sati.html"><div class="blog-thumb">🪐<span class="blog-tag">शनि</span></div><div class="blog-body"><h3 class="blog-title">साढ़ेसाती — तीन चरण समझें</h3><p class="blog-excerpt">जन्म चंद्र के आसपास शनि के तीन गोचर चरणों का भय-मुक्त मार्गदर्शन।</p><div class="blog-meta">हिंदी गाइड · M. Sharma</div></div></a><a class="blog-card reveal" href="../nakshatras-27-guide.html"><div class="blog-thumb">⭐<span class="blog-tag">नक्षत्र</span></div><div class="blog-body"><h3 class="blog-title">27 नक्षत्र — नाम, स्वामी और पाद</h3><p class="blog-excerpt">27 नक्षत्रों का पूरा क्रम और पंचांग, दशा व मिलान से उनका संबंध समझें।</p><div class="blog-meta">English गाइड · M. Sharma</div></div></a><a class="blog-card reveal" href="../vimshottari-dasha-guide.html"><div class="blog-thumb">⏳<span class="blog-tag">दशा</span></div><div class="blog-body"><h3 class="blog-title">विंशोत्तरी दशा — 120 वर्ष का चक्र</h3><p class="blog-excerpt">महादशा, अंतर्दशा, नौ ग्रहों का क्रम और जन्मकालीन दशा-शेष समझें।</p><div class="blog-meta">English गाइड · M. Sharma</div></div></a></div><div style="text-align:center;margin-top:1.8rem"><a class="btn btn-ghost" href="../learn.html">पूरा अध्ययन संग्रह देखें →</a></div>
+<div class="blog-grid"><a class="blog-card reveal" href="rahu-kaal.html"><div class="blog-thumb">🌙<span class="blog-tag">पंचांग</span></div><div class="blog-body"><h3 class="blog-title">आज का राहु काल — शहर के अनुसार</h3><p class="blog-excerpt">स्थानीय सूर्योदय-सूर्यास्त से राहु काल क्यों बदलता है और इसका उपयोग कैसे करें।</p><div class="blog-meta">हिंदी गाइड · शहर-आधारित</div></div></a><a class="blog-card reveal" href="kundli-matching.html"><div class="blog-thumb">💑<span class="blog-tag">मिलान</span></div><div class="blog-body"><h3 class="blog-title">कुंडली मिलान — Quick और Full</h3><p class="blog-excerpt">36 गुण, जन्म विवरण और पूरे चार्ट की सीमाएँ हिंदी में समझें।</p><div class="blog-meta">हिंदी गाइड · M. Sharma</div></div></a><a class="blog-card reveal" href="sade-sati.html"><div class="blog-thumb">🪐<span class="blog-tag">शनि</span></div><div class="blog-body"><h3 class="blog-title">साढ़ेसाती — तीन चरण समझें</h3><p class="blog-excerpt">जन्म चंद्र के आसपास शनि के तीन गोचर चरणों का भय-मुक्त मार्गदर्शन।</p><div class="blog-meta">हिंदी गाइड · M. Sharma</div></div></a><a class="blog-card reveal" href="../nakshatras-27-guide.html"><div class="blog-thumb">⭐<span class="blog-tag">नक्षत्र</span></div><div class="blog-body"><h3 class="blog-title">27 नक्षत्र — नाम, स्वामी और पाद</h3><p class="blog-excerpt">27 नक्षत्रों का पूरा क्रम और पंचांग, दशा व मिलान से उनका संबंध समझें।</p><div class="blog-meta">English गाइड · M. Sharma</div></div></a><a class="blog-card reveal" href="../vimshottari-dasha-guide.html"><div class="blog-thumb">⏳<span class="blog-tag">दशा</span></div><div class="blog-body"><h3 class="blog-title">विंशोत्तरी दशा — 120 वर्ष का चक्र</h3><p class="blog-excerpt">महादशा, अंतर्दशा, नौ ग्रहों का क्रम और जन्मकालीन दशा-शेष समझें।</p><div class="blog-meta">English गाइड · M. Sharma</div></div></a></div><div style="text-align:center;margin-top:1.8rem"><a class="btn btn-ghost" href="../learn.html">पूरा अध्ययन संग्रह देखें →</a> <a class="btn btn-primary" href="https://www.youtube.com/@silenceofdark29" target="_blank" rel="noopener">YouTube पर वैदिक ज्योतिष सीखें ↗</a></div>
 </div>
 </section>
 <!-- ════════ CONTACT ════════ -->
