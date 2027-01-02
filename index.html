@@ -3150,7 +3150,7 @@ html[data-theme="light"] .pj-verify-copy{
 
   <div id="home-recent" hidden></div></div></section>
 <section class="section" id="panchang"><div class="container day-board" id="day-board">
- <div class="day-heading"><div><span class="label">YOUR DAY IN JYOTISHA</span><h2>A clear view of your day</h2><p>One location. One date. Every transition together.</p></div><a id="day-full" class="btn btn-outline" href="/panchang.html">Full Panchang</a></div>
+ <div class="day-heading"><div><span class="label">YOUR DAY IN JYOTISHA</span><h2>A clear view of your day</h2><p>One location. One date. Every transition together.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0"><a id="day-full" class="btn btn-outline" href="/panchang.html">Full Panchang</a><a class="btn secondary" href="/panchang/cities.html">Panchang by city</a></div></div>
  <form id="day-form" class="day-controls"><label>City<input id="day-city" required maxlength="120" value="Dehradun" autocomplete="address-level2"></label><label>Date<input id="day-date" type="date" required></label><button type="submit" class="btn btn-ember" id="day-submit">Show day</button></form>
  <div class="day-options"><div><button type="button" id="day-prev">Previous day</button><button type="button" id="day-today">Today</button><button type="button" id="day-next">Next day</button></div><label>Time format <select id="day-clock"><option value="12">12 hour</option><option value="24">24 hour</option></select></label><label>View <select id="day-view"><option value="simple">Simple</option><option value="detail">Detailed</option></select></label></div>
  <p id="day-status" role="status" aria-live="polite"></p><div id="day-output"></div><div id="day-detail" class="day-detail" hidden tabindex="-1"></div>

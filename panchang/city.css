@@ -1,0 +1,13 @@
+header,main{max-width:840px}nav,form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0}
+nav a,button,input,select{font:inherit;padding:9px 12px;border:1px solid #dcc6a4;border-radius:10px;background:#fffdfa;color:#762332;min-height:44px;max-width:100%}
+button,nav a{cursor:pointer;font-weight:600;text-decoration:none}button:not([type]),nav a:hover{background:#922335;color:white}
+label{font-size:14px;font-weight:600}input,select{display:block;color:#362420;font-size:16px}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tiles div{padding:13px;background:#fffefa;border:1px solid #ebd8c0;border-radius:14px;overflow-wrap:anywhere}
+#tiles strong{display:block;font-size:1.1rem;line-height:1.35;margin:5px 0}
+#tiles span{display:block;font-size:.87rem}
+#tiles .good{background:#def3e4;color:#184829}#tiles .avoid{background:#ffebe7;color:#8c2330}
+#status{font-weight:650;color:#752335}#table{margin-top:14px}
+#table table{width:100%;table-layout:fixed;font-size:.93rem;border-collapse:collapse}#table :is(th,td){overflow-wrap:anywhere;text-align:left;padding:8px;border-bottom:1px solid #ebd8c0}
+@media(max-width:650px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#tiles div{padding:10px}#tiles strong{font-size:1rem}#table :is(th,td){padding:5px;font-size:.84rem}form label{width:100%}input,select{width:100%}}
+#table table{white-space:normal}#table td{font-variant-numeric:tabular-nums}#table th{line-height:1.35}
